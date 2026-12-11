@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PC Level: хватит ли твоего компьютера</title>
+  <meta name="description" content="Выбери процессор, видеокарту, память и монитор. Сайт посчитает FPS в CS2, Valorant, Dota 2 и Fortnite и скажет, что докупить по ценам Regard.">
+  <meta name="theme-color" content="#1f2022">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Fira+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="c-common.css">
+  <style>
+    .layout { display: grid; grid-template-columns: 14rem minmax(0, 1fr); column-gap: var(--s16); }
+    .q { grid-column: 2; padding: var(--s24) 0; border-top: 1px solid var(--hairline); min-width: 0; }
+    .q-hero { padding-top: var(--s12); border-top: 0; }
+    .q h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem); line-height: 1.15; max-width: 44rem; margin-bottom: var(--s6); }
+    .q-hero h1 { font-size: clamp(2rem, 1.4rem + 2.2vw, 3rem); line-height: 1.08; letter-spacing: -0.01em; max-width: 46rem; }
+    .lede { color: var(--muted); font-size: 1.0625rem; max-width: 34rem; margin-top: var(--s4); }
+
+    /* Поле прямо в вопросе: игра, частота, бюджет. */
+    .inline {
+      appearance: none; -webkit-appearance: none;
+      font: inherit; letter-spacing: inherit; color: var(--accent);
+      background: transparent; border: 0; border-bottom: 2px solid var(--accent); border-radius: 0;
+      padding: 0 0.95em 0 0; margin: 0; cursor: pointer; max-width: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%233db2b4' stroke-width='1.8'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 0.12em center; background-size: 0.5em auto;
+    }
+    .inline:hover { border-bottom-color: var(--text); }
+    input.inline { padding-right: 0; background-image: none; width: 5em; }
+    .inline option { font: 400 1rem var(--font-body); }
+
+    /* Вопрос 1: детали слева, ответ справа. */
+    .enough { display: grid; grid-template-columns: minmax(0, 25rem) minmax(0, 1fr); gap: var(--s12); margin-top: var(--s8); align-items: start; }
+    .spec { display: grid; gap: 0; }
+    .spec .row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: center; gap: var(--s3); padding: var(--s2) 0; border-bottom: 1px solid var(--hairline); }
+    .spec .row:first-child { border-top: 1px solid var(--hairline); }
+    .spec label { color: var(--muted); font-size: 0.9375rem; }
+    .spec .hint { grid-column: 2; color: var(--muted); font-size: 0.8125rem; margin-top: calc(var(--s1) * -1); }
+    .verdict .v-title { font: 600 clamp(1.5rem, 1.25rem + 0.8vw, 1.875rem)/1.15 var(--font-head); text-wrap: balance; }
+    .checks { width: 100%; border-collapse: collapse; margin: var(--s6) 0 var(--s4); }
+    .checks th, .checks td { text-align: left; padding: var(--s2) var(--s3) var(--s2) 0; border-bottom: 1px solid var(--hairline); font-weight: 400; }
+    .checks thead th { color: var(--muted); font-size: 0.8125rem; padding-top: 0; }
+    .checks tbody th { color: var(--muted); }
+    .checks td:last-child { padding-right: 0; text-align: right; }
+    .st-ok { color: var(--accent); font-weight: 500; }
+    .st-no { color: var(--warm); font-weight: 500; }
+    .v-line { color: var(--text); }
+    .v-note { color: var(--muted); font-size: 0.875rem; margin-top: var(--s2); }
+    .v-next { display: inline-block; margin-top: var(--s4); }
+
+    /* Список всех вопросов с короткими ответами. */
+    .index { grid-column: 1; grid-row: 1 / span 6; align-self: start; position: sticky; top: 0; padding-top: var(--s12); padding-bottom: var(--s6); }
+    .index-h { color: var(--muted); font-size: 0.8125rem; margin-bottom: var(--s2); }
+    .index li { border-top: 1px solid var(--hairline); }
+    .index a { display: block; padding: var(--s3) 0; text-decoration: none; color: var(--muted); }
+    .index .iq { display: block; font-size: 0.9375rem; line-height: 1.35; }
+    .index .ia { display: block; color: var(--text); font-size: 0.875rem; margin-top: 2px; }
+    .index a:hover .iq, .index a[aria-current="true"] .iq { color: var(--text); }
+    .index a[aria-current="true"] .iq { font-weight: 500; }
+
+    /* Вопрос 2: полосы по четырём играм. */
+    .games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s8) var(--s12); margin-top: var(--s8); }
+    .game h3 { font-size: 1.125rem; margin-bottom: var(--s3); }
+    .game h3 small { font: 400 0.875rem var(--font-body); color: var(--muted); margin-left: var(--s2); }
+    .key { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6); color: var(--muted); font-size: 0.875rem; margin-top: var(--s6); }
+    .key span { display: inline-flex; align-items: center; gap: var(--s2); }
+    .sw { width: 14px; height: 14px; border-radius: 2px; background: var(--control); flex: none; }
+    .sw.warm { background: var(--warm); }
+    .sw.cool { background: var(--accent); }
+    .sw.hollow { background: transparent; border: 1.5px solid var(--control); }
+
+    /* Вопрос 3: что монитор показывает за 0,1 секунды. */
+    .strips { display: grid; gap: var(--s6); margin-top: var(--s8); max-width: 48rem; }
+    .strip-head { display: flex; justify-content: space-between; gap: var(--s4); flex-wrap: wrap; margin-bottom: var(--s2); }
+    .strip-head b { font-weight: 500; }
+    .strip-head span { color: var(--muted); font-size: 0.9375rem; }
+    .slots { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; height: 40px; }
+    .slots i { border-radius: 2px; background: var(--accent); }
+    .slots i.rep { background: transparent; border: 1.5px solid var(--control); }
+    .cap { color: var(--muted); font-size: 0.875rem; margin-top: var(--s4); }
+    .price-line { margin-top: var(--s6); }
+
+    /* Вопрос 4: покупки и FPS до и после. */
+    .buy { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--s12); margin-top: var(--s8); align-items: start; }
+    .buy h3, .build-alt h3 { font: 500 0.9375rem var(--font-body); color: var(--muted); margin-bottom: var(--s3); }
+    .goal { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--text); left: var(--at); }
+    .track.has-goal { overflow: visible; }
+    .goal-note { color: var(--muted); font-size: 0.875rem; margin-top: var(--s3); }
+    .why { margin-top: var(--s6); color: var(--muted); max-width: 40rem; }
+    .why li + li { margin-top: var(--s2); }
+    .empty { color: var(--muted); }
+
+    /* Вопрос 5: сборка с нуля. */
+    .build-ctl { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s6); margin-bottom: var(--s8); }
+    .build-ctl fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+    .build-ctl legend { padding: 0; margin-bottom: var(--s1); }
+    .build-ctl .field { width: 10rem; }
+    .build-out { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--s12); margin-top: var(--s8); align-items: start; }
+    .alt-table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+    .alt-table th, .alt-table td { text-align: left; padding: var(--s2) var(--s3) var(--s2) 0; border-bottom: 1px solid var(--hairline); vertical-align: top; font-weight: 400; }
+    .alt-table thead th { color: var(--muted); font-size: 0.8125rem; }
+    .alt-table tbody th { color: var(--muted); }
+
+    /* Вопрос 6: профи. */
+    .pros { margin-top: var(--s8); }
+    .pro { display: grid; grid-template-columns: 9rem minmax(0, 1fr) minmax(0, 1.2fr) 8rem; gap: var(--s4); padding: var(--s4) 0; border-bottom: 1px solid var(--hairline); align-items: baseline; }
+    .pro.head { color: var(--muted); font-size: 0.8125rem; padding-top: 0; }
+    .pro .who a { font-weight: 600; }
+    .pro .team, .pro .cmp, .pro .mon-name { display: block; color: var(--muted); font-size: 0.875rem; }
+    .pro .hz { font-weight: 500; }
+    .pro .dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    @media (max-width: 60rem) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .q, .index { grid-column: 1; }
+      .index { grid-row: auto; position: static; padding: 0 0 var(--s12); }
+      .enough, .buy, .build-out { grid-template-columns: minmax(0, 1fr); gap: var(--s8); }
+    }
+    @media (max-width: 40rem) {
+      .q { padding: var(--s16) 0; }
+      .q-hero { padding-top: var(--s8); }
+      .games { grid-template-columns: minmax(0, 1fr); }
+      .spec .row { grid-template-columns: minmax(0, 1fr); gap: var(--s1); }
+      .spec .hint { grid-column: 1; margin-top: 0; }
+      .bars { grid-template-columns: 6.5rem minmax(0, 1fr) auto; column-gap: var(--s2); }
+      .pro { grid-template-columns: minmax(0, 1fr); gap: var(--s1); }
+      .pro.head { display: none; }
+      .pro .dt { position: static; width: auto; height: auto; overflow: visible; clip: auto; color: var(--muted); font-size: 0.875rem; }
+      .pro .cmp, .pro .mon-name { display: inline; margin-left: var(--s1); }
+      .pro .cmp::before, .pro .mon-name::before { content: "("; }
+      .pro .cmp::after, .pro .mon-name::after { content: ")"; }
+      .build-ctl .field, .build-ctl fieldset { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">К вопросам</a>
+  <header class="bar">
+    <div class="wrap bar-in">
+      <a class="brand" href="c-site.html">PC&nbsp;Level</a>
+      <p class="bar-note">Цены Regard на&nbsp;2&nbsp;декабря 2026</p>
+      <a class="bar-link" href="c-show.html">Страница для жюри</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap layout">
+    <section class="q q-hero" id="q-enough" aria-labelledby="h-enough">
+      <h1 id="h-enough">Хватит ли моего компьютера для&nbsp;<label class="sr" for="game">Игра</label><select class="inline" id="game" name="game"></select>?</h1>
+      <p class="lede">Выбери свои детали. По&nbsp;ним считаются ответы на&nbsp;этот вопрос и&nbsp;на&nbsp;пять следующих.</p>
+      <div class="enough">
+        <form class="spec" id="pc" aria-label="Твой компьютер">
+          <div class="row"><label for="cpu">Процессор</label><select class="ctl" id="cpu" name="cpu"></select></div>
+          <div class="row"><label for="gpu">Видеокарта</label><select class="ctl" id="gpu" name="gpu"></select></div>
+          <div class="row"><label for="ram">Память</label><select class="ctl" id="ram" name="ram"></select></div>
+          <div class="row"><label for="hz">Монитор</label><select class="ctl" id="hz" name="hz"></select></div>
+          <div class="row"><label for="lvl">Уровень</label><select class="ctl" id="lvl" name="lvl"></select></div>
+          <div class="row" id="hours-row">
+            <label for="hours">Часов в&nbsp;игре</label>
+            <input class="ctl" id="hours" name="hours" type="number" inputmode="numeric" min="0" step="10" autocomplete="off">
+            <p class="hint" id="hours-hint"></p>
+          </div>
+        </form>
+        <div class="verdict" id="a-enough" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <nav class="index" aria-label="Все вопросы">
+      <p class="index-h">Все вопросы</p>
+      <ul>
+        <li><a href="#q-enough"><span class="iq">Хватит ли моего компьютера?</span><span class="ia" data-short="enough"></span></a></li>
+        <li><a href="#q-limit"><span class="iq">Что у&nbsp;меня тормозит?</span><span class="ia" data-short="limit"></span></a></li>
+        <li><a href="#q-monitor"><span class="iq">Нужен&nbsp;ли монитор на&nbsp;<span data-echo="mhz">240</span>&nbsp;Гц?</span><span class="ia" data-short="monitor"></span></a></li>
+        <li><a href="#q-buy"><span class="iq">Что купить на&nbsp;<span data-echo="budget">50&nbsp;000</span>&nbsp;₽?</span><span class="ia" data-short="buy"></span></a></li>
+        <li><a href="#q-build"><span class="iq">Какой компьютер собрать с&nbsp;нуля?</span><span class="ia" data-short="build"></span></a></li>
+        <li><a href="#q-pros"><span class="iq">На&nbsp;чём играют профи?</span><span class="ia" data-short="pros"></span></a></li>
+      </ul>
+    </nav>
+
+    <section class="q" id="q-limit" aria-labelledby="h-limit">
+      <h2 id="h-limit">Что у&nbsp;меня тормозит: процессор или видеокарта?</h2>
+      <div class="say" id="a-limit" aria-live="polite"></div>
+      <figure>
+        <div class="games" id="fig-limit"></div>
+        <figcaption class="key">
+          <span><i class="sw warm" aria-hidden="true"></i>Упор: больше этого игра не&nbsp;покажет</span>
+          <span><i class="sw" aria-hidden="true"></i>Запас</span>
+          <span>FPS в&nbsp;1080p, оценка</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="q" id="q-monitor" aria-labelledby="h-monitor">
+      <h2 id="h-monitor">Нужен&nbsp;ли монитор на&nbsp;<label class="sr" for="mhz">Частота монитора</label><select class="inline" id="mhz" name="mhz"></select>&nbsp;Гц?</h2>
+      <div class="say" id="a-monitor" aria-live="polite"></div>
+      <figure>
+        <div class="strips" id="fig-monitor"></div>
+        <figcaption class="key">
+          <span><i class="sw cool" aria-hidden="true"></i>Новый кадр</span>
+          <span><i class="sw hollow" aria-hidden="true"></i>Тот&nbsp;же кадр ещё раз</span>
+          <span>Обновления экрана за&nbsp;0,1&nbsp;секунды</span>
+        </figcaption>
+      </figure>
+      <p class="price-line" id="a-monitor-price"></p>
+    </section>
+
+    <section class="q" id="q-buy" aria-labelledby="h-buy">
+      <h2 id="h-buy">Что купить на&nbsp;<label class="sr" for="budget">Бюджет в&nbsp;рублях</label><input class="inline" id="budget" name="budget" type="text" inputmode="numeric" autocomplete="off" spellcheck="false">&nbsp;₽?</h2>
+      <div class="say" id="a-buy" aria-live="polite"></div>
+      <div class="buy" id="fig-buy"></div>
+      <ul class="why" id="a-buy-why"></ul>
+    </section>
+
+    <section class="q" id="q-build" aria-labelledby="h-build">
+      <h2 id="h-build">Какой компьютер собрать с&nbsp;нуля?</h2>
+      <form class="build-ctl" id="build" aria-label="Сборка с нуля">
+        <fieldset>
+          <legend class="legend">Уровень</legend>
+          <div class="seg" id="blvl"></div>
+        </fieldset>
+        <label class="field"><span>Бюджет, ₽</span><input class="ctl" id="bbudget" name="bbudget" type="number" inputmode="numeric" min="0" step="1000" autocomplete="off"></label>
+        <label class="check"><input type="checkbox" id="bmon" name="bmon" checked>Нужен монитор</label>
+      </form>
+      <div class="say" id="a-build" aria-live="polite"></div>
+      <div class="build-out" id="fig-build"></div>
+    </section>
+
+    <section class="q" id="q-pros" aria-labelledby="h-pros">
+      <h2 id="h-pros">На&nbsp;чём играют профи в&nbsp;<span data-echo="game">CS2</span>?</h2>
+      <div class="say" id="a-pros" aria-live="polite"></div>
+      <div class="pros" id="fig-pros"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p id="foot-src"></p>
+      <p>Для жюри отдельная страница: зачем киберспортсмену дорогой компьютер и&nbsp;как работает водянка. <a href="c-show.html">Открыть</a></p>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/engine.js"></script>
+  <script src="c-answers.js"></script>
+  <script src="c-site.js"></script>
+</body>
+</html>

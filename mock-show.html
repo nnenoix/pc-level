@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Черновик страницы для жюри</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 1.375rem 1rem 2rem; font-variant-numeric: tabular-nums; }
+    h1 { font-size: 1.6rem; line-height: 1.18; margin: 0 0 0.5rem; text-wrap: balance; }
+    .sub { margin: 0 0 1rem; font-size: 0.95rem; }
+    .rig-box { max-width: 22.5rem; margin: 0 auto; }
+    .steps { list-style: none; counter-reset: s; margin: 0.875rem 0 0; padding: 0; font-size: 0.95rem; }
+    .steps li { counter-increment: s; display: flex; gap: 0.625rem; padding: 0.375rem 0; transition: color 200ms; }
+    .steps li::before { content: counter(s); flex: none; width: 1.5rem; height: 1.5rem; border-radius: 50%; display: grid; place-items: center; font-size: 0.8rem; font-weight: 600; }
+    .steps li[aria-current] { font-weight: 600; }
+    .stop { margin-top: 0.625rem; font: inherit; font-size: 0.875rem; padding: 0.5rem 0.875rem; border-radius: 0.375rem; cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+    .stop:active { transform: scale(0.97); }
+    .next { margin-top: 1.75rem; padding-top: 1.125rem; }
+    .next h2 { font-size: 1.3rem; margin: 0 0 0.375rem; }
+    .next p { margin: 0; font-size: 0.95rem; }
+
+    [data-v="a"] { background: #f4f4f5; color: #18181b; font: 1rem/1.5 "Golos Text", system-ui, sans-serif; --coolant: #0a5fd8; }
+    [data-v="a"] .sub, [data-v="a"] .next p, [data-v="a"] .steps li { color: #5b5b66; }
+    [data-v="a"] .steps li[aria-current] { color: #18181b; }
+    [data-v="a"] .steps li::before { background: #e4e4e7; color: #3f3f46; }
+    [data-v="a"] .steps li[aria-current]::before { background: #0a5fd8; color: #fff; }
+    [data-v="a"] .stop { background: #fff; color: #18181b; border: 1px solid #d4d4d8; }
+    [data-v="a"] .next { border-top: 1px solid #e4e4e7; }
+
+    [data-v="b"] { background: #fff; color: #111; font: 1rem/1.55 "IBM Plex Sans", system-ui, sans-serif; --coolant: #2d6fd6; }
+    [data-v="b"] h1 { font-weight: 600; }
+    [data-v="b"] .sub, [data-v="b"] .next p, [data-v="b"] .steps li { color: #555b64; }
+    [data-v="b"] .steps { border-top: 2px solid #111; }
+    [data-v="b"] .steps li[aria-current] { color: #111; }
+    [data-v="b"] .steps li::before { border: 1px solid #c9ccd2; color: #555b64; }
+    [data-v="b"] .steps li[aria-current]::before { background: #111; border-color: #111; color: #fff; }
+    [data-v="b"] .stop { background: #fff; color: #111; border: 1px solid #c9ccd2; }
+    [data-v="b"] .next { border-top: 1px solid #e6e8ec; }
+
+    [data-v="c"] { background: #1c1c1e; color: #ececee; font: 1rem/1.5 "Onest", system-ui, sans-serif; --coolant: #46a6ff; }
+    [data-v="c"] .sub, [data-v="c"] .next p, [data-v="c"] .steps li { color: #a0a0a8; }
+    [data-v="c"] .steps li[aria-current] { color: #ececee; }
+    [data-v="c"] .steps li::before { background: #2c2c31; color: #a0a0a8; }
+    [data-v="c"] .steps li[aria-current]::before { background: #2f6fdf; color: #fff; }
+    [data-v="c"] .stop { background: #2c2c31; color: #ececee; border: 1px solid #3a3a40; }
+    [data-v="c"] .next { border-top: 1px solid #2e2e33; }
+  </style>
+</head>
+<body>
+  <h1 id="title">Чем ПК киберспортсмена отличается от ПК новичка</h1>
+  <p class="sub" id="sub">Мощное железо сильно греется. Вот как его охлаждает водянка.</p>
+  <div class="rig-box" id="rig"></div>
+  <ol class="steps" id="steps"></ol>
+  <button class="stop" id="stop" type="button" hidden>Остановить воду</button>
+  <section class="next">
+    <h2>Что видит игрок</h2>
+    <p>Объект движется одинаково, но монитор на 60 Гц показывает 60 кадров в секунду, а на 360 Гц показывает 360.</p>
+  </section>
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/pc.js"></script>
+  <script>
+    const v = new URLSearchParams(location.search).get('v') || 'a';
+    document.body.dataset.v = v;
+    const D = window.PCData;
+    const E = window.PCEngine;
+    const k = (id) => Math.round(E.typicalBuild(D, id, 'cs2').cost / 1000);
+    document.getElementById('title').textContent = `Новичку хватит компьютера за ${k('novice')} тысяч. Киберспортсмену нужен за ${k('pro')}`;
+    document.getElementById('sub').textContent = 'Почти вся разница уходит на видеокарту, монитор, память и процессор. Мощное железо сильно греется, вот как его охлаждает водянка.';
+
+    const list = document.getElementById('steps');
+    list.innerHTML = window.PCRig.steps.map((t) => `<li>${t}</li>`).join('');
+    const items = [...list.children];
+    const box = document.getElementById('rig');
+    const stop = document.getElementById('stop');
+    stop.addEventListener('click', () => {
+      const paused = box.querySelector('svg').classList.toggle('paused');
+      stop.textContent = paused ? 'Пустить воду' : 'Остановить воду';
+    });
+    window.PCRig.mount(box, {
+      light: v !== 'c',
+      onStep: (i) => {
+        items.forEach((li, n) => { if (n === i) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+        if (i === items.length - 1 || i === -1) stop.hidden = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      },
+    });
+  </script>
+</body>
+</html>

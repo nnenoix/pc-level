@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PC Level: четыре вопроса жюри</title>
+  <meta name="description" content="Зачем киберспортсмену дорогой компьютер, как работает водяное охлаждение, что даёт монитор на 360 Гц и чем сборки отличаются по деньгам.">
+  <meta name="theme-color" content="#1f2022">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Fira+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="c-common.css">
+  <style>
+    :root { --tube: #505257; --metal: #8b8e93; --part: #2f3034; --part-line: #5d6066; }
+    .show { max-width: 42rem; }
+    .q { padding: var(--s16) 0; border-top: 1px solid var(--hairline); }
+    .q-hero { padding-top: var(--s8); border-top: 0; }
+    .q h1 { font-size: clamp(1.875rem, 1.5rem + 1.6vw, 2.5rem); line-height: 1.1; margin-bottom: var(--s6); }
+    .q h2 { font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.75rem); line-height: 1.15; margin-bottom: var(--s4); }
+    .say .yes { font-size: 1.1875rem; }
+    .q figure { margin-top: var(--s8); }
+    .cap { color: var(--muted); font-size: 0.875rem; margin-top: var(--s4); }
+    .bars.money { grid-template-columns: max-content minmax(0, 1fr) 5.5rem; }
+
+    /* Контур водянки. */
+    .loop svg { display: block; width: 100%; max-width: 26rem; height: auto; margin: 0 auto; }
+    .loop .panel { fill: var(--surface); stroke: var(--hairline); }
+    .loop .board { fill: var(--part); stroke: var(--hairline); }
+    .loop .card, .loop .rad { fill: var(--part); stroke: var(--part-line); }
+    .loop .block, .loop .pump, .loop .res { fill: var(--surface-2); stroke: var(--part-line); }
+    .loop .tank { fill: var(--surface-2); stroke: var(--part-line); }
+    .loop .part-line { fill: none; stroke: var(--part-line); stroke-width: 1.5; }
+    .loop rect.part-line { fill: var(--part-line); stroke: none; }
+    .loop .window { opacity: 0.55; }
+    .loop .window.cool { fill: var(--accent); }
+    .loop .window.warm { fill: var(--warm); }
+    .loop .metal { fill: var(--metal); }
+    .loop .fan-frame { fill: var(--part); stroke: var(--part-line); }
+    .loop .fan-ring { fill: var(--bg); stroke: var(--part-line); }
+    .loop .blade { fill: var(--part-line); }
+    .loop .hub { fill: var(--surface-2); stroke: var(--part-line); }
+    .loop .tube-edge { fill: none; stroke: var(--tube); stroke-width: 11; stroke-linecap: butt; }
+    .loop .tube { fill: none; stroke-width: 6.5; stroke-linecap: butt; }
+    .loop .tube.cool { stroke: var(--accent); }
+    .loop .tube.warm { stroke: var(--warm); }
+    .loop .tube.hot { stroke: var(--hot); }
+    .loop .dot { fill: var(--text); opacity: 0.85; }
+    .loop .badge { fill: var(--bg); stroke: var(--muted); stroke-width: 1.2; }
+    .loop .badge-n { fill: var(--text); font: 600 12.5px var(--font-body); }
+    .loop .blades { transform-box: fill-box; transform-origin: center; animation: spin 1.4s linear infinite; }
+    .loop svg.paused .blades { animation-play-state: paused; }
+    .loop svg.still .blades { animation: none; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .temps { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6); color: var(--muted); font-size: 0.875rem; margin-top: var(--s4); }
+    .temps span { display: inline-flex; align-items: center; gap: var(--s2); }
+    .sw { width: 18px; height: 6px; border-radius: 1px; flex: none; }
+    .sw.cool { background: var(--accent); }
+    .sw.warm { background: var(--warm); }
+    .sw.hot { background: var(--hot); }
+    .steps { counter-reset: step; margin-top: var(--s6); }
+    .steps li { counter-increment: step; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: var(--s3); padding: var(--s2) 0; }
+    .steps li::before { content: counter(step); width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 1.2px solid var(--muted); display: grid; place-items: center; font-size: 0.8125rem; font-weight: 600; }
+    .controls { margin-top: var(--s6); }
+    .note { color: var(--muted); font-size: 0.875rem; margin-top: var(--s6); }
+
+    /* Полосы обновления экрана. */
+    .lanes { display: grid; gap: var(--s6); }
+    .lane-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s1) var(--s4); margin-bottom: var(--s2); }
+    .lane-head b { font-weight: 600; }
+    .lane-head span { color: var(--muted); font-size: 0.875rem; }
+    .lane svg { display: block; width: 100%; height: auto; background: var(--surface); border-radius: var(--r-md); }
+    .lane .floor { stroke: var(--hairline); }
+    .lane .ghost { fill: var(--accent); opacity: 0; }
+    .lane .ghost.on { opacity: 0.3; }
+    .lane .runner { fill: var(--accent); }
+
+    /* Сборки и разница в цене. */
+    .builds { display: grid; gap: var(--s6); }
+    .build-head { display: flex; justify-content: space-between; gap: var(--s4); margin-bottom: var(--s2); }
+    .build-head b { font-weight: 600; }
+    .build .cost { font-weight: 600; }
+    .build .spec { color: var(--muted); font-size: 0.9375rem; margin-top: var(--s2); }
+    .diff-h { font: 500 0.9375rem var(--font-body); color: var(--muted); margin: var(--s12) 0 var(--s4); }
+
+    .back { padding: var(--s12) 0 var(--s16); border-top: 1px solid var(--hairline); }
+    .back p { font: 600 1.25rem/1.3 var(--font-head); max-width: 30rem; }
+    .back a { display: inline-block; margin-top: var(--s3); font-size: 1.0625rem; }
+
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">К ответам</a>
+  <header class="bar">
+    <div class="wrap bar-in show">
+      <span class="brand">PC&nbsp;Level</span>
+      <p class="bar-note">для жюри</p>
+      <a class="bar-link" href="c-site.html">Сайт</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap show">
+    <section class="q q-hero" aria-labelledby="h-why">
+      <h1 id="h-why">Зачем киберспортсмену дорогой компьютер?</h1>
+      <div class="say" id="a-why"></div>
+      <figure>
+        <div id="fig-why"></div>
+        <figcaption class="cap" id="cap-why"></figcaption>
+      </figure>
+    </section>
+
+    <section class="q" aria-labelledby="h-cool">
+      <h2 id="h-cool">Как работает водяное охлаждение?</h2>
+      <div class="say" id="a-cool"></div>
+      <figure class="loop">
+        <div id="fig-cool"></div>
+        <p class="sr" id="loop-title">Схема водяного контура: насос с резервуаром, водоблок видеокарты, водоблок процессора и радиатор с тремя вентиляторами, соединённые жёсткими трубками.</p>
+        <figcaption>
+          <div class="temps">
+            <span><i class="sw cool" aria-hidden="true"></i>холодная</span>
+            <span><i class="sw warm" aria-hidden="true"></i>тёплая</span>
+            <span><i class="sw hot" aria-hidden="true"></i>горячая</span>
+          </div>
+          <ol class="steps">
+            <li>Насос гонит холодную жидкость из&nbsp;резервуара к&nbsp;видеокарте.</li>
+            <li>Водоблок видеокарты забирает её&nbsp;тепло, жидкость становится тёплой.</li>
+            <li>Водоблок процессора добавляет своё тепло, дальше жидкость горячая.</li>
+            <li>В&nbsp;радиаторе жидкость остывает, вентиляторы выдувают тепло из&nbsp;корпуса.</li>
+            <li>Остывшая жидкость возвращается в&nbsp;резервуар, и&nbsp;круг повторяется.</li>
+          </ol>
+        </figcaption>
+      </figure>
+      <div class="controls"><button class="btn" type="button" id="stop-cool" data-on="1">Остановить воду</button></div>
+      <p class="note" id="note-cool"></p>
+    </section>
+
+    <section class="q" aria-labelledby="h-hz">
+      <h2 id="h-hz">Что даёт монитор на&nbsp;360&nbsp;Гц?</h2>
+      <div class="say" id="a-hz"></div>
+      <figure>
+        <div class="lanes" id="fig-hz"></div>
+        <figcaption class="cap">Соперник пробегает перед тобой за&nbsp;0,1&nbsp;секунды, здесь это показано в&nbsp;30&nbsp;раз медленнее. Бледные фигуры: кадры, которые ты уже увидел.</figcaption>
+      </figure>
+      <div class="controls"><button class="btn" type="button" id="stop-hz" data-on="1">Остановить</button></div>
+    </section>
+
+    <section class="q" aria-labelledby="h-money">
+      <h2 id="h-money">Чем сборки отличаются по&nbsp;деньгам?</h2>
+      <div class="say" id="a-money"></div>
+      <figure>
+        <ul class="builds" id="fig-builds"></ul>
+        <h3 class="diff-h" id="h-diff"></h3>
+        <div id="fig-diff" class="money-wrap"></div>
+      </figure>
+    </section>
+
+    <section class="back" aria-label="Подбор на сайте">
+      <p>Посчитать то&nbsp;же самое для своего компьютера можно на&nbsp;сайте.</p>
+      <a href="c-site.html">Открыть подбор</a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap show"><p id="foot-src"></p></div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/engine.js"></script>
+  <script src="c-answers.js"></script>
+  <script src="c-loop.js"></script>
+  <script src="c-show.js"></script>
+</body>
+</html>

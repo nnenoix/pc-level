@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сравнение стилей</title>
+  <style>
+    body { margin: 0; background: #1b1d22; color: #e9ecf2; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; padding: 20px 12px 8px; }
+    .col { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    h2 { margin: 0; font-size: 20px; }
+    .phone { width: 375px; height: 760px; border: 0; border-radius: 28px; box-shadow: 0 0 0 8px #0b0c0f, 0 20px 50px rgba(0, 0, 0, 0.5); background: #000; }
+    .site-box { width: 375px; height: 440px; overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px #33363d; }
+    .site { width: 1280px; height: 1500px; border: 0; transform: scale(0.293); transform-origin: 0 0; }
+    .label { color: #9aa1ad; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="row">
+    <div class="col">
+      <h2>Неон</h2>
+      <span class="label">Страница по QR, телефон</span>
+      <iframe class="phone" src="show.html?theme=neon" title="Неон, телефон"></iframe>
+      <span class="label">Сайт, компьютер</span>
+      <div class="site-box"><iframe class="site" src="index.html?theme=neon" title="Неон, сайт"></iframe></div>
+    </div>
+    <div class="col">
+      <h2>Красный</h2>
+      <span class="label">Страница по QR, телефон</span>
+      <iframe class="phone" src="show.html?theme=red" title="Красный, телефон"></iframe>
+      <span class="label">Сайт, компьютер</span>
+      <div class="site-box"><iframe class="site" src="index.html?theme=red" title="Красный, сайт"></iframe></div>
+    </div>
+  </div>
+</body>
+</html>

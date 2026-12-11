@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Черновик сайта</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    [hidden] { display: none !important; }
+    .wrap { max-width: 70rem; margin: 0 auto; padding: 0 1rem; }
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; }
+    .top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; min-height: 3.75rem; padding-block: 0.5rem; }
+    .top nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+    .top nav a { text-decoration: none; }
+    .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn { display: inline-block; padding: 0.7rem 1.15rem; border: 1px solid transparent; font-weight: 600; text-decoration: none; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+    .btn:active { transform: scale(0.97); }
+    .hero h1 { font-size: clamp(1.75rem, 1.1rem + 2.6vw, 2.6rem); line-height: 1.12; margin-bottom: 0.875rem; text-wrap: balance; }
+    .hero p.lead { font-size: 1.125rem; margin-bottom: 1.375rem; max-width: 36rem; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr)); gap: 1rem; padding-bottom: 2.5rem; }
+    .h2 { font-size: 1.625rem; margin: 0.5rem 0 1rem; }
+    .who { min-height: 3rem; margin-bottom: 0.875rem; }
+    .parts { font-size: 0.875rem; }
+    @media (min-width: 48rem) { .wrap { padding: 0 1.5rem; } }
+
+    /* A: магазин, как конфигуратор */
+    [data-v="a"] { background: #f4f4f5; color: #18181b; font: 1rem/1.5 "Golos Text", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+    [data-v="a"] .top { background: #fff; border-bottom: 1px solid #e4e4e7; }
+    [data-v="a"] .logo { font-weight: 700; font-size: 1.2rem; }
+    [data-v="a"] nav a { color: #5b5b66; }
+    [data-v="a"] .btn { border-radius: 0.5rem; background: #0a5fd8; color: #fff; }
+    [data-v="a"] .btn.ghost { background: #fff; color: #18181b; border-color: #d4d4d8; }
+    .a-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 23.75rem), 1fr)); gap: 1.5rem; padding: 2rem 0; }
+    .a-panel { background: #fff; border: 1px solid #e4e4e7; border-radius: 0.625rem; padding: 1.5rem; }
+    [data-v="a"] .lead, [data-v="a"] .who, .a-slot small, .a-total small { color: #5b5b66; }
+    .a-cart h3 { font-size: 1.0625rem; margin-bottom: 0.5rem; }
+    .a-slot { display: flex; justify-content: space-between; align-items: end; gap: 0.75rem; padding: 0.625rem 0; border-bottom: 1px solid #f0f0f2; }
+    .a-slot small { display: block; font-size: 0.8125rem; }
+    .a-slot span:last-child { font-weight: 600; white-space: nowrap; }
+    .a-total { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; margin-top: 1rem; }
+    .a-total b { font-size: 1.625rem; white-space: nowrap; }
+    .a-card { background: #fff; border: 1px solid #e4e4e7; border-radius: 0.625rem; padding: 1.5rem; }
+    .a-card h3 { font-size: 1.3rem; margin-bottom: 0.25rem; }
+    .a-facts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-bottom: 0.75rem; }
+    .a-facts b { display: block; font-size: 1.375rem; }
+    .a-facts small { color: #5b5b66; }
+    .a-card .parts { color: #3f3f46; margin-bottom: 0.875rem; }
+    .a-price { font-size: 1.25rem; font-weight: 700; }
+
+    /* B: обзор железа, графики как в тестах */
+    [data-v="b"] { background: #fff; color: #111; font: 1rem/1.55 "IBM Plex Sans", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+    [data-v="b"] .top .wrap { border-bottom: 2px solid #111; }
+    [data-v="b"] .logo { font-weight: 600; font-size: 1.2rem; }
+    [data-v="b"] nav a { color: #555b64; }
+    [data-v="b"] .btn { border-radius: 0.375rem; background: #111; color: #fff; font-weight: 500; }
+    [data-v="b"] .btn.ghost { background: #fff; color: #111; border-color: #c9ccd2; }
+    .b-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 23.75rem), 1fr)); gap: 2.5rem; padding: 2.5rem 0 2rem; align-items: start; }
+    [data-v="b"] .hero h1 { font-weight: 600; letter-spacing: -0.015em; }
+    [data-v="b"] .lead, [data-v="b"] .who { color: #555b64; }
+    .b-chart { background: #f5f6f8; border-radius: 0.625rem; padding: 1.375rem 1.5rem; }
+    .b-chart h3 { font-size: 1rem; font-weight: 600; }
+    .b-chart .b-note { color: #555b64; font-size: 0.8125rem; margin-bottom: 1rem; }
+    .b-row { margin-bottom: 0.625rem; font-size: 0.875rem; }
+    .b-row .name { display: block; margin-bottom: 0.125rem; }
+    .b-row .track { display: flex; align-items: center; gap: 0.5rem; }
+    .b-row i { display: block; height: 1.375rem; border-radius: 0.1875rem; background: #8a9099; }
+    .b-row b { font-weight: 600; white-space: nowrap; }
+    .b-row.you i { background: #22852c; }
+    .b-row.you .name { font-weight: 600; }
+    .b-chart .b-src { color: #555b64; font-size: 0.75rem; margin-top: 0.625rem; }
+    .b-card { border-top: 2px solid #111; padding: 1rem 0.125rem 0; }
+    .b-card h3 { font-size: 1.3rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .b-spec { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.875rem; font-size: 0.875rem; margin: 0; }
+    .b-spec dt { color: #555b64; }
+    .b-spec dd { margin: 0; font-weight: 500; }
+    [data-v="b"] .h2 { font-weight: 600; }
+
+    /* C: игровой клиент, графит */
+    [data-v="c"] { background: #1c1c1e; color: #ececee; font: 1rem/1.5 "Onest", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+    [data-v="c"] .top { background: #161618; border-bottom: 1px solid #2e2e33; }
+    [data-v="c"] .logo { font-weight: 700; font-size: 1.125rem; }
+    [data-v="c"] nav a { color: #a0a0a8; padding-block: 0.25rem; }
+    [data-v="c"] nav a[aria-current] { color: #ececee; box-shadow: inset 0 -2px 0 #3d8bfd; }
+    [data-v="c"] .btn { border-radius: 0.25rem; background: #2f6fdf; color: #fff; }
+    [data-v="c"] .btn.ghost { background: #2c2c31; color: #ececee; }
+    .c-hero { padding: 2.25rem 0 1.25rem; }
+    [data-v="c"] .lead, [data-v="c"] .who, [data-v="c"] .parts { color: #a0a0a8; }
+    .c-ruler { position: relative; height: 2.25rem; margin: 1.625rem 0 0.625rem; }
+    .c-ruler .line, .c-ruler .seg { position: absolute; top: 0.625rem; height: 0.25rem; border-radius: 0.125rem; }
+    .c-ruler .line { left: 0; right: 0; background: #2e2e33; }
+    .c-ruler span { position: absolute; top: 1.125rem; font-size: 0.8125rem; color: #a0a0a8; transform: translateX(-50%); white-space: nowrap; }
+    .c-ruler span.first { transform: none; }
+    .c-ruler span.last { transform: translateX(-100%); }
+    .c-card { background: #26262a; border: 1px solid #36363b; border-radius: 0.375rem; }
+    .c-card[aria-current] { border-color: #3d8bfd; }
+    .c-card .head { padding: 0.875rem 1.125rem; border-bottom: 1px solid #36363b; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 0.75rem; border-radius: 0.375rem 0.375rem 0 0; }
+    .c-card h3 { font-size: 1.2rem; }
+    .c-card .hours { color: #a0a0a8; font-size: 0.8125rem; flex-basis: 100%; }
+    .c-card .mine { color: #6ea8ff; font-size: 0.8125rem; font-weight: 600; }
+    .c-card .body { padding: 0.875rem 1.125rem 1.125rem; }
+    .c-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-bottom: 0.75rem; }
+    .c-nums div { background: #2f2f34; border-radius: 0.25rem; padding: 0.5rem 0.625rem; }
+    .c-nums b { display: block; font-size: 1.2rem; }
+    .c-nums small { color: #a0a0a8; font-size: 0.75rem; }
+  </style>
+</head>
+<body>
+  <!-- A -->
+  <div data-v="a" hidden>
+    <header class="top"><div class="wrap"><a class="logo" href="index.html">PC Level</a><nav aria-label="Разделы"><a href="#levels">Уровни</a><a href="#pick">Подбор</a><a href="#jury">Для жюри</a></nav></div></header>
+    <main class="wrap">
+      <section class="hero a-hero">
+        <div class="a-panel">
+          <h1>Что докупить к&nbsp;твоему компьютеру для CS2, Valorant, Dota&nbsp;2 и&nbsp;Fortnite</h1>
+          <p class="lead">Укажи процессор, видеокарту, память и монитор или просто выбери уровень: новичок, любитель или киберспортсмен. Скажем, что докупить, а что можно оставить.</p>
+          <div class="cta"><a class="btn" href="#pick">Проверить мой ПК</a><a class="btn ghost" href="#levels">Сравнить уровни</a></div>
+        </div>
+        <div class="a-panel a-cart" id="a-cart"></div>
+      </section>
+      <h2 class="h2" id="levels">Сборки для трёх уровней</h2>
+      <div class="cards" id="a-cards"></div>
+    </main>
+  </div>
+
+  <!-- B -->
+  <div data-v="b" hidden>
+    <header class="top"><div class="wrap"><a class="logo" href="index.html">PC Level</a><nav aria-label="Разделы"><a href="#levels">Уровни</a><a href="#pick">Подбор</a><a href="#jury">Для жюри</a></nav></div></header>
+    <main class="wrap">
+      <section class="hero b-hero">
+        <div>
+          <h1>Что докупить к&nbsp;твоему компьютеру для CS2, Valorant, Dota&nbsp;2 и&nbsp;Fortnite</h1>
+          <p class="lead">Укажи процессор, видеокарту, память и монитор или просто выбери уровень: новичок, любитель или киберспортсмен. Скажем, что докупить, а что можно оставить.</p>
+          <div class="cta"><a class="btn" href="#pick">Проверить мой ПК</a><a class="btn ghost" href="#levels">Сравнить уровни</a></div>
+        </div>
+        <div class="b-chart">
+          <h3>Counter-Strike 2, 1080p, средний FPS</h3>
+          <p class="b-note">Чем больше, тем лучше. Сборки: лучшее в обычный бюджет уровня.</p>
+          <div id="b-fps"></div>
+          <h3 style="margin-top:1.125rem">Цена сборки с монитором</h3>
+          <p class="b-note">Цены Regard на 2 декабря 2026</p>
+          <div id="b-cost"></div>
+          <p class="b-src">FPS примерные: считаем по тестам процессоров и видеокарт.</p>
+        </div>
+      </section>
+      <h2 class="h2" id="levels">Что входит в сборки</h2>
+      <div class="cards" id="b-cards"></div>
+    </main>
+  </div>
+
+  <!-- C -->
+  <div data-v="c" hidden>
+    <header class="top"><div class="wrap"><a class="logo" href="index.html">PC Level</a><nav aria-label="Разделы"><a href="#levels" aria-current="page">Уровни</a><a href="#pick">Подбор</a><a href="#jury">Для жюри</a></nav></div></header>
+    <main class="wrap">
+      <section class="hero c-hero">
+        <h1>Что докупить к&nbsp;твоему компьютеру для CS2, Valorant, Dota&nbsp;2 и&nbsp;Fortnite</h1>
+        <p class="lead">Укажи процессор, видеокарту, память и монитор или просто выбери уровень: новичок, любитель или киберспортсмен. Скажем, что докупить, а что можно оставить.</p>
+        <div class="cta"><a class="btn" href="#pick">Проверить мой ПК</a><a class="btn ghost" href="#levels">Сравнить уровни</a></div>
+        <div class="c-ruler" id="c-ruler" aria-label="Уровень по часам в игре: до 300 часов новичок, до 2000 любитель, дальше киберспортсмен"><div class="line"></div></div>
+      </section>
+      <div class="cards" id="c-cards"></div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script>
+    (function () {
+      const D = window.PCData;
+      const E = window.PCEngine;
+      const v = new URLSearchParams(location.search).get('v') || 'a';
+      const page = document.querySelector(`[data-v="${v}"]`);
+      page.hidden = false;
+      document.body.style.background = getComputedStyle(page).backgroundColor;
+      page.style.minHeight = '100vh';
+      const rub = (n) => `${Math.round(n).toLocaleString('ru-RU')} ₽`;
+      const RANK = { novice: '#8d8d96', amateur: '#3d8bfd', pro: '#f5a524' };
+      const builds = D.levels.map((l) => ({ l, r: E.typicalBuild(D, l.id, 'cs2') }));
+      const fps = (r) => Math.round(r.fps);
+      const parts = (r) => `${r.config.cpu.name}, ${r.config.gpu.name}, память ${r.config.ramGb} ГБ`;
+      const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const SLOT = { cpu: 'Процессор', gpu: 'Видеокарта', ram: 'Память', monitor: 'Монитор' };
+
+      if (v === 'a') {
+        const mid = builds[1].r;
+        const rows = mid.purchases.filter((p) => SLOT[p.slot]);
+        const rest = mid.cost - rows.reduce((s, p) => s + p.price, 0);
+        const slot = (label, name, price) => `<div class="a-slot"><span><small>${label}</small>${esc(name)}</span><span>${rub(price)}</span></div>`;
+        document.getElementById('a-cart').innerHTML = `<h3>Сборка любителя для CS2</h3>${rows.map((p) => slot(SLOT[p.slot], p.name, p.price)).join('')}${slot('Остальное', 'Плата, блок питания, SSD, корпус, кулер', rest)}<div class="a-total"><small>Около ${fps(mid)} FPS в CS2</small><b>${rub(mid.cost)}</b></div>`;
+        document.getElementById('a-cards').innerHTML = builds.map(({ l, r }) => `<article class="a-card"><h3>${l.name}</h3><p class="who">${esc(l.who)}</p><div class="a-facts"><div><b>${fps(r)}</b><small>FPS в CS2</small></div><div><b>${r.config.hz} Гц</b><small>монитор</small></div></div><p class="parts">${esc(parts(r))}</p><span class="a-price">${rub(r.cost)}</span></article>`).join('');
+      }
+
+      if (v === 'b') {
+        const you = E.estimateFps(D, { cpuId: 'i5-10400f', gpuId: 'gtx1660s', ramGb: 16 }, 'cs2');
+        const rowsFps = [...builds.map(({ l, r }) => ({ name: `Сборка «${l.name}»`, val: fps(r), text: `${fps(r)}` })), { name: 'Твой ПК: Core i5-10400F, GTX 1660 Super', val: you.fps, text: `${you.fps}`, you: true }].sort((a, b) => b.val - a.val);
+        const rowsCost = builds.map(({ l, r }) => ({ name: `Сборка «${l.name}»`, val: r.cost, text: `${Math.round(r.cost / 1000)} тыс. ₽` })).sort((a, b) => b.val - a.val);
+        const chart = (rows) => { const max = Math.max(...rows.map((x) => x.val)); return rows.map((x) => `<div class="b-row${x.you ? ' you' : ''}"><span class="name">${esc(x.name)}</span><div class="track"><i style="width:${(x.val / max) * 78}%"></i><b>${x.text}</b></div></div>`).join(''); };
+        document.getElementById('b-fps').innerHTML = chart(rowsFps);
+        document.getElementById('b-cost').innerHTML = chart(rowsCost);
+        document.getElementById('b-cards').innerHTML = builds.map(({ l, r }) => `<article class="b-card"><h3>${l.name}</h3><p class="who">${esc(l.who)}</p><dl class="b-spec"><dt>Процессор</dt><dd>${esc(r.config.cpu.name)}</dd><dt>Видеокарта</dt><dd>${esc(r.config.gpu.name)}</dd><dt>Память</dt><dd>${r.config.ramGb} ГБ</dd><dt>Монитор</dt><dd>${r.config.hz} Гц</dd><dt>FPS в CS2</dt><dd>${fps(r)}</dd><dt>Цена</dt><dd>${rub(r.cost)}</dd></dl></article>`).join('');
+      }
+
+      if (v === 'c') {
+        const ruler = document.getElementById('c-ruler');
+        // Шкала условная: у новичка короткий отрезок, иначе подписи 0 и 300 слипаются на телефоне.
+        const x = (h) => ({ 0: '0%', 300: '20%', 2000: '70%' }[h]);
+        ruler.insertAdjacentHTML('beforeend', `<div class="seg" style="left:0;width:${x(300)};background:${RANK.novice}"></div><div class="seg" style="left:${x(300)};width:calc(${x(2000)} - ${x(300)});background:${RANK.amateur}"></div><div class="seg" style="left:${x(2000)};right:0;background:${RANK.pro}"></div><span class="first" style="left:0">0</span><span style="left:${x(300)}">300</span><span style="left:${x(2000)}">2000</span><span class="last" style="left:100%">часов</span>`);
+        const hours = { novice: 'до 300 часов', amateur: '300–2000 часов', pro: 'больше 2000 часов' };
+        document.getElementById('c-cards').innerHTML = builds.map(({ l, r }, i) => `<article class="c-card"${i === 1 ? ' aria-current="true"' : ''}><div class="head" style="box-shadow: inset 0 3px 0 ${RANK[l.id]}"><h3>${l.name}</h3>${i === 1 ? '<span class="mine">Твой уровень</span>' : ''}<span class="hours">${hours[l.id]}</span></div><div class="body"><p class="who">${esc(l.who)}</p><div class="c-nums"><div><b>${fps(r)}</b><small>FPS в CS2</small></div><div><b>${r.config.hz}</b><small>Гц монитор</small></div><div><b>${Math.round(r.cost / 1000)}</b><small>тыс. ₽</small></div></div><p class="parts">${esc(parts(r))}</p></div></article>`).join('');
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+/* Страница для жюри: телефон в портрете, одна колонка. */
+body.show {
+  background:
+    radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--liquid2) 16%, transparent), transparent 70%),
+    var(--bg);
+  overflow-x: hidden;
+}
+
+.s-hero { min-height: 100svh; display: flex; flex-direction: column; align-items: center; padding: 28px 16px 24px; text-align: center; }
+.s-hero-text { max-width: 560px; }
+.s-hero h1 { font-size: clamp(26px, 7vw, 44px); }
+.s-hero-text { opacity: 0; transform: translateY(12px); animation: rise 0.8s 0.15s forwards; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+.pc { width: min(100%, 420px); height: auto; margin: 8px 0 4px; overflow: visible; }
+.pc .case { fill: var(--bg2); stroke: var(--line); stroke-width: 2; }
+.pc.flowing .case { animation: edge 4s linear infinite; }
+@keyframes edge {
+  0%, 100% { stroke: var(--liquid1); filter: drop-shadow(0 0 10px var(--glow)); }
+  50% { stroke: var(--liquid2); filter: drop-shadow(0 0 18px var(--glow)); }
+}
+.pc .glass { fill: color-mix(in srgb, var(--card) 70%, transparent); stroke: color-mix(in srgb, var(--text) 8%, transparent); }
+.pc .mb { fill: var(--mb); stroke: var(--line); }
+.pc .metal { fill: var(--metal); }
+.pc .ram rect { fill: var(--metal); }
+.pc .ram-led rect { fill: var(--line); transition: fill 0.6s; }
+.pc.flowing .ram-led rect { fill: var(--liquid2); animation: blink 2.4s ease-in-out infinite; }
+.pc.flowing .ram-led rect:nth-child(2) { animation-delay: 0.2s; }
+.pc.flowing .ram-led rect:nth-child(3) { animation-delay: 0.4s; }
+.pc.flowing .ram-led rect:nth-child(4) { animation-delay: 0.6s; }
+@keyframes blink { 50% { fill: var(--liquid1); } }
+.pc .gpu { fill: var(--metal); stroke: var(--line); }
+.pc .gpu-edge { fill: var(--line); transition: fill 0.6s; }
+.pc .gpu-edge.lit { fill: var(--liquid1); filter: url(#glow); }
+
+.pc .tube { fill: none; stroke: color-mix(in srgb, var(--text) 14%, transparent); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+.pc .liquid { fill: none; stroke: url(#liq); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; filter: url(#glow); }
+.pc .flow { fill: none; stroke: #fff; stroke-opacity: 0; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 2 22; }
+.pc.flowing .flow { stroke-opacity: 0.55; animation: flow 1.2s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -24; } }
+.pc #particles circle { fill: #fff; opacity: 0.85; filter: url(#glow); }
+
+.pc .block { fill: var(--card2); stroke: var(--line); stroke-width: 2; transition: stroke 0.5s, filter 0.5s; }
+.pc .block.lit { stroke: var(--liquid1); filter: url(#glow); }
+.pc .core { fill: var(--line); transition: fill 0.5s; }
+.pc .core.lit { fill: url(#liq); filter: url(#glow); }
+
+.pc .rad { fill: var(--metal); stroke: var(--line); transition: stroke 0.5s; }
+.pc .rad-group.lit .rad { stroke: var(--liquid1); }
+.pc .fan-ring { fill: var(--bg2); stroke: var(--line); }
+.pc .fan ellipse { fill: color-mix(in srgb, var(--text) 30%, transparent); }
+.pc .fan .hub { fill: var(--metal); stroke: var(--line); }
+.pc .fan { transform-box: fill-box; transform-origin: center; animation: spin 3s linear infinite; }
+.pc .rad-group.lit .fan { animation-duration: 0.5s; }
+.pc .rad-group.lit .fan ellipse { fill: color-mix(in srgb, var(--liquid1) 70%, var(--text)); }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.pc .res { fill: color-mix(in srgb, var(--text) 6%, transparent); stroke: color-mix(in srgb, var(--text) 25%, transparent); stroke-width: 2; }
+.pc .res-fill { fill: url(#liq); filter: url(#glow); }
+.pc .shroud { fill: var(--mb); }
+.pc .strip { fill: var(--line); }
+.pc.flowing .strip { fill: url(#liq); filter: url(#glow); }
+
+.chips { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 0; margin: 6px 0 14px; }
+.chips li {
+  padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card);
+  color: var(--muted); font-weight: 600; font-size: 14px; transition: all 0.4s;
+}
+.chips li.lit { color: var(--accent-text); background: var(--accent); border-color: transparent; box-shadow: 0 0 22px var(--glow); }
+.s-note { max-width: 480px; color: var(--muted); opacity: 0; transition: opacity 0.8s; }
+.s-note.on { opacity: 1; }
+
+.s-block { max-width: 620px; margin: 0 auto; padding: 56px 16px; }
+.s-lanes { width: 100%; height: 300px; display: block; background: var(--card); border: 1px solid var(--line); border-radius: 18px; margin-top: 16px; }
+
+.duel { display: grid; gap: 16px; margin: 20px 0; }
+.duel-row .meter-label b { font-variant-numeric: tabular-nums; }
+.duel-track { position: relative; height: 40px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.duel-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--liquid1) 25%, transparent), color-mix(in srgb, var(--liquid2) 45%, transparent)); }
+.duel-enemy {
+  position: absolute; left: 6px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%;
+  background: var(--liquid1); box-shadow: 0 0 18px var(--glow); transform: scale(0); transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.duel-row.seen .duel-enemy { transform: scale(1); }
+.s-big { font-size: 20px; font-weight: 700; min-height: 2.6em; }
+
+.tiers { display: grid; gap: 12px; margin-top: 18px; }
+.tier { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+.tier h3 { margin-bottom: 4px; }
+.tier .stats { grid-template-columns: repeat(3, 1fr); margin: 12px 0 0; }
+.tier .stat b { font-variant-numeric: tabular-nums; font-size: 20px; }
+
+.s-cta { text-align: center; padding-bottom: 80px; }

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PC Level: для&nbsp;жюри</title>
+  <meta name="description" content="Как водяное охлаждение уносит тепло, что видно на мониторах 60, 144 и 360 Гц и чем отличаются три сборки.">
+  <meta name="theme-color" content="#f8fbff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 20%22 fill=%22%232e75b5%22%3E%3Crect x=%221%22 y=%2212%22 width=%224%22 height=%227%22/%3E%3Crect x=%228%22 y=%227%22 width=%224%22 height=%2212%22/%3E%3Crect x=%2215%22 y=%221%22 width=%224%22 height=%2218%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="a-base.css">
+  <link rel="stylesheet" href="a-show.css">
+</head>
+<body>
+  <header class="head">
+    <a class="brand" href="a-site.html" translate="no">
+      <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="12" width="4" height="7" /><rect x="8" y="7" width="4" height="12" /><rect x="15" y="1" width="4" height="18" /></svg>
+      PC Level
+    </a>
+    <span class="muted">для&nbsp;жюри</span>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Зачем киберспортсмену мощный ПК</h1>
+      <p class="muted" id="lede"></p>
+    </section>
+
+    <section class="loop" id="loop" aria-labelledby="loop-title" data-load="idle">
+      <div class="loop-head">
+        <h2 id="loop-title">Куда уходит тепло</h2>
+        <p class="muted">Водяное охлаждение, вид через стекло корпуса. Цифры на&nbsp;схеме показывают путь воды.</p>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-load" id="load" type="button" aria-pressed="false">Запустить игру</button>
+        <button class="btn" id="pause" type="button" aria-pressed="false">Остановить воду</button>
+      </div>
+
+      <div class="rig">
+        <svg class="rig-svg" viewBox="0 0 360 440" role="img" aria-labelledby="rig-desc">
+          <desc id="rig-desc">Корпус компьютера с&nbsp;водяным охлаждением. Вода идёт из&nbsp;помпы в&nbsp;видеокарту, потом в&nbsp;процессор, потом в&nbsp;радиатор с&nbsp;тремя вентиляторами и&nbsp;возвращается в&nbsp;резервуар.</desc>
+          <defs>
+            <pattern id="fins" width="4" height="4" patternUnits="userSpaceOnUse">
+              <rect width="4" height="4" fill="none" />
+              <line x1="0.5" y1="0" x2="0.5" y2="4" class="fin" />
+            </pattern>
+            <path id="blade" d="M0 -7 C 6 -10 10 -17 7 -23 C 3 -25 -2 -23 -3 -18 C -4 -13 -2 -9 0 -7 Z" />
+          </defs>
+
+          <rect class="case" x="8" y="8" width="344" height="424" rx="8" />
+          <rect class="board" x="28" y="100" width="224" height="244" rx="3" />
+          <rect class="ram" x="190" y="128" width="6" height="80" />
+          <rect class="ram" x="202" y="128" width="6" height="80" />
+          <rect class="shroud" x="8" y="352" width="284" height="80" />
+
+          <g class="part" data-part="rad">
+            <rect class="band band-hot" x="50" y="24" width="75" height="56" />
+            <rect class="band band-warm" x="125" y="24" width="75" height="56" />
+            <rect class="band band-cool" x="200" y="24" width="74" height="56" />
+            <rect x="50" y="24" width="224" height="56" fill="url(#fins)" />
+            <rect class="outline" x="40" y="22" width="244" height="60" rx="3" />
+            <rect class="tank" x="40" y="22" width="10" height="60" />
+            <rect class="tank" x="274" y="22" width="10" height="60" />
+            <g class="fan" transform="translate(87 52)">
+              <rect class="fan-frame" x="-28" y="-28" width="56" height="56" rx="4" />
+              <circle class="fan-ring" r="25" />
+              <g class="blades"><use href="#blade" /><use href="#blade" transform="rotate(72)" /><use href="#blade" transform="rotate(144)" /><use href="#blade" transform="rotate(216)" /><use href="#blade" transform="rotate(288)" /></g>
+              <circle class="hub" r="7" />
+            </g>
+            <g class="fan" transform="translate(162 52)">
+              <rect class="fan-frame" x="-28" y="-28" width="56" height="56" rx="4" />
+              <circle class="fan-ring" r="25" />
+              <g class="blades"><use href="#blade" /><use href="#blade" transform="rotate(72)" /><use href="#blade" transform="rotate(144)" /><use href="#blade" transform="rotate(216)" /><use href="#blade" transform="rotate(288)" /></g>
+              <circle class="hub" r="7" />
+            </g>
+            <g class="fan" transform="translate(237 52)">
+              <rect class="fan-frame" x="-28" y="-28" width="56" height="56" rx="4" />
+              <circle class="fan-ring" r="25" />
+              <g class="blades"><use href="#blade" /><use href="#blade" transform="rotate(72)" /><use href="#blade" transform="rotate(144)" /><use href="#blade" transform="rotate(216)" /><use href="#blade" transform="rotate(288)" /></g>
+              <circle class="hub" r="7" />
+            </g>
+          </g>
+
+          <g class="part" data-part="cpu">
+            <rect class="outline block" x="106" y="136" width="64" height="64" rx="6" />
+            <rect class="window win-cpu" x="116" y="146" width="44" height="44" rx="4" />
+            <path class="ribs" d="M122 156 H154 M122 162 H154 M122 168 H154 M122 174 H154 M122 180 H154" />
+          </g>
+
+          <g class="part" data-part="gpu">
+            <rect class="pcb" x="40" y="252" width="216" height="46" rx="2" />
+            <rect class="bracket" x="33" y="246" width="7" height="58" />
+            <rect class="outline block" x="48" y="256" width="188" height="36" rx="3" />
+            <rect class="window win-gpu" x="58" y="263" width="168" height="22" rx="3" />
+            <rect class="terminal" x="236" y="256" width="26" height="36" rx="2" />
+          </g>
+
+          <g class="part" data-part="res">
+            <rect class="outline res" x="302" y="132" width="36" height="196" rx="6" />
+            <rect class="liquid" x="305" y="150" width="30" height="175" rx="4" />
+            <rect class="cap" x="300" y="124" width="40" height="10" rx="2" />
+            <rect class="pump" x="298" y="330" width="44" height="50" rx="4" />
+            <circle class="pump-eye" cx="320" cy="355" r="9" />
+          </g>
+
+          <g class="tubes">
+            <path class="tube" d="M298 362 H292 Q282 362 282 352 V294 Q282 284 272 284 H262" />
+            <path class="tube" d="M248 256 V192 Q248 182 238 182 H170" />
+            <path class="tube" d="M126 136 V122 Q126 112 116 112 H55 Q45 112 45 102 V82" />
+            <path class="tube" d="M279 82 V90 Q279 100 289 100 H310 Q320 100 320 110 V124" />
+          </g>
+          <g class="coolant">
+            <path class="seg" data-seg="a" d="M298 362 H292 Q282 362 282 352 V294 Q282 284 272 284 H262" />
+            <path class="seg" data-seg="b" d="M248 256 V192 Q248 182 238 182 H170" />
+            <path class="seg" data-seg="c" d="M126 136 V122 Q126 112 116 112 H55 Q45 112 45 102 V82" />
+            <path class="seg" data-seg="d" d="M279 82 V90 Q279 100 289 100 H310 Q320 100 320 110 V124" />
+          </g>
+          <g class="flow" aria-hidden="true">
+            <path d="M298 362 H292 Q282 362 282 352 V294 Q282 284 272 284 H262" />
+            <path d="M248 256 V192 Q248 182 238 182 H170" />
+            <path d="M126 136 V122 Q126 112 116 112 H55 Q45 112 45 102 V82" />
+            <path d="M279 82 V90 Q279 100 289 100 H310 Q320 100 320 110 V124" />
+          </g>
+          <g class="fittings">
+            <rect x="288" y="356" width="10" height="12" rx="1" />
+            <rect x="262" y="278" width="10" height="12" rx="1" />
+            <rect x="242" y="246" width="12" height="10" rx="1" />
+            <rect x="170" y="176" width="10" height="12" rx="1" />
+            <rect x="120" y="126" width="12" height="10" rx="1" />
+            <rect x="39" y="82" width="12" height="10" rx="1" />
+            <rect x="273" y="82" width="12" height="10" rx="1" />
+            <rect x="314" y="114" width="12" height="10" rx="1" />
+          </g>
+        </svg>
+
+        <button class="pin" type="button" data-part="res" style="right: 18%; top: 84%;" aria-pressed="false"><b>1</b>Резервуар и&nbsp;помпа</button>
+        <button class="pin" type="button" data-part="gpu" style="left: 11%; top: 70%;" aria-pressed="false"><b>2</b>Видеокарта</button>
+        <button class="pin" type="button" data-part="cpu" style="left: 29%; top: 47%;" aria-pressed="false"><b>3</b>Процессор</button>
+        <button class="pin" type="button" data-part="rad" style="left: 38%; top: 19.5%;" aria-pressed="false"><b>4</b>Радиатор</button>
+      </div>
+
+      <p class="part-info" id="part-info" aria-live="polite"></p>
+
+      <table class="state" aria-describedby="state-note">
+        <caption class="vh">Температура воды на&nbsp;каждом участке</caption>
+        <thead><tr><th scope="col">Участок</th><th scope="col">Вода</th></tr></thead>
+        <tbody id="state-body"></tbody>
+      </table>
+      <p class="note muted" id="state-note">Цвет показывает, куда уходит тепло, и&nbsp;сильно преувеличен. Помпа гонит воду быстро, поэтому за&nbsp;круг она&nbsp;нагревается всего на&nbsp;несколько градусов.</p>
+      <p class="note muted" id="cooler-note"></p>
+    </section>
+
+    <section class="hz" id="hz" aria-labelledby="hz-title">
+      <h2 id="hz-title">Что видно на&nbsp;60, 144&nbsp;и&nbsp;360&nbsp;Гц</h2>
+      <p class="muted">Соперник выбегает из-за угла. Монитор не&nbsp;рисует движение непрерывно, на&nbsp;экране всегда последний готовый кадр. Двигайте ползунок и&nbsp;смотрите, на&nbsp;каком мониторе соперник появится раньше.</p>
+
+      <div class="scrub">
+        <label for="t"><span>Прошло времени</span> <output id="t-out" for="t"></output></label>
+        <input id="t" type="range" min="0" max="50" step="0.1" value="10">
+        <button class="btn" id="play" type="button">Повтор в&nbsp;60&nbsp;раз медленнее</button>
+      </div>
+
+      <div class="lanes" id="lanes"></div>
+
+      <table class="spec hz-table">
+        <thead><tr><th scope="col">Монитор и&nbsp;уровень</th><th scope="col" class="n">Кадр длится</th><th scope="col" class="n">Кадров за&nbsp;50&nbsp;мс</th></tr></thead>
+        <tbody id="hz-body"></tbody>
+      </table>
+    </section>
+
+    <section class="builds" id="builds" aria-labelledby="builds-title">
+      <h2 id="builds-title">Три сборки для&nbsp;CS2</h2>
+      <p class="muted" id="builds-note"></p>
+      <div class="legend" id="builds-legend"></div>
+      <div id="builds-list"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Цены Regard на&nbsp;2&nbsp;декабря 2026. FPS примерные, для&nbsp;1080p. Откуда взяты данные, написано на&nbsp;<a href="a-site.html#sources">сайте</a>.</p>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/engine.js"></script>
+  <script src="a-shared.js"></script>
+  <script src="a-show.js"></script>
+</body>
+</html>

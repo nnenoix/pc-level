@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Новые макеты: A, B, C</title>
+  <style>
+    body { margin: 0; background: #d9dce1; color: #16181d; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .v { padding: 22px 12px 30px; border-bottom: 1px solid #c3c7ce; }
+    .v h2 { margin: 0 0 2px; font-size: 22px; text-align: center; }
+    .v p { margin: 0 auto 6px; max-width: 60rem; text-align: center; color: #4b515b; }
+    .v .open { margin-bottom: 14px; text-align: center; }
+    .v .open a { color: #1f4f8f; margin: 0 8px; }
+    .row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 18px; }
+    .phone-box { width: 312px; height: 640px; overflow: hidden; border-radius: 26px; box-shadow: 0 0 0 7px #0b0c0f; background: #000; flex: none; }
+    .phone { width: 390px; height: 800px; border: 0; transform: scale(0.8); transform-origin: 0 0; }
+    .site-box { width: 640px; height: 640px; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 1px #b8bcc4; background: #fff; flex: none; }
+    .site { width: 1280px; height: 1280px; border: 0; transform: scale(0.5); transform-origin: 0 0; }
+    @media (max-width: 700px) {
+      .site-box { width: 320px; height: 420px; }
+      .site { height: 1680px; transform: scale(0.25); }
+    }
+  </style>
+</head>
+<body>
+  <section class="v">
+    <h2>A. Рабочий стол</h2>
+    <p>Сайт без заставки: слева форма, справа сразу ответ с полосками «сейчас / после покупки», как в обзорах железа. Светлый, синий, шрифт Fira Sans. Для жюри: схема водянки с кнопкой «Запустить игру», вода нагревается.</p>
+    <p class="open"><a href="a-site.html">открыть сайт</a><a href="a-show.html">открыть страницу для жюри</a></p>
+    <div class="row">
+      <div class="phone-box"><iframe class="phone" src="a-show.html" title="A, страница для жюри"></iframe></div>
+      <div class="site-box"><iframe class="site" src="a-site.html" title="A, сайт"></iframe></div>
+    </div>
+  </section>
+  <section class="v">
+    <h2>B. Рассказ по шагам</h2>
+    <p>Сайт листается как статья: кадры, герцы, узкое место, деньги, профи, а подбор в конце. Тёплый светлый фон, заголовки с засечками (Literata), коричневый акцент.</p>
+    <p class="open"><a href="b-site.html">открыть сайт</a><a href="b-show.html">открыть страницу для жюри</a></p>
+    <div class="row">
+      <div class="phone-box"><iframe class="phone" src="b-show.html" title="B, страница для жюри"></iframe></div>
+      <div class="site-box"><iframe class="site" src="b-site.html" title="B, сайт"></iframe></div>
+    </div>
+  </section>
+  <section class="v">
+    <h2>C. Вопросы и ответы</h2>
+    <p>Заголовок сайта задаёт вопрос «Хватит ли моего компьютера для CS2?», игра выбирается прямо в нём. Ниже шесть вопросов, у каждого живой ответ по твоему ПК. Тёмный графит, бирюзовый акцент, Fira Sans.</p>
+    <p class="open"><a href="c-site.html">открыть сайт</a><a href="c-show.html">открыть страницу для жюри</a></p>
+    <div class="row">
+      <div class="phone-box"><iframe class="phone" src="c-show.html" title="C, страница для жюри"></iframe></div>
+      <div class="site-box"><iframe class="site" src="c-site.html" title="C, сайт"></iframe></div>
+    </div>
+  </section>
+</body>
+</html>

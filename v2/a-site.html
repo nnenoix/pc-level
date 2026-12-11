@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PC Level: подбор железа</title>
+  <meta name="description" content="Подбор апгрейда или сборки ПК под CS2, Valorant, Dota 2 и Fortnite по ценам Regard на 2 декабря 2026.">
+  <meta name="theme-color" content="#f8fbff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 20%22 fill=%22%232e75b5%22%3E%3Crect x=%221%22 y=%2212%22 width=%224%22 height=%227%22/%3E%3Crect x=%228%22 y=%227%22 width=%224%22 height=%2212%22/%3E%3Crect x=%2215%22 y=%221%22 width=%224%22 height=%2218%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="a-base.css">
+  <link rel="stylesheet" href="a-site.css">
+</head>
+<body>
+  <a class="skip" href="#f">К подбору</a>
+
+  <header class="topbar">
+    <a class="brand" href="#bench" translate="no">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="12" width="4" height="7" /><rect x="8" y="7" width="4" height="12" /><rect x="15" y="1" width="4" height="18" /></svg>
+      PC Level
+    </a>
+    <nav class="topbar-nav" aria-label="Разделы">
+      <a href="#pros">Железо профи</a>
+      <a href="#levels">Три сборки</a>
+      <a href="#sources">Откуда цифры</a>
+    </nav>
+    <a class="topbar-jury" href="a-show.html">Для&nbsp;жюри</a>
+  </header>
+
+  <main>
+    <section class="bench" id="bench" aria-labelledby="bench-title">
+      <div class="bench-head">
+        <h1 id="bench-title">Во&nbsp;что упирается твой ПК и&nbsp;что докупить</h1>
+        <p class="muted" id="price-note"></p>
+      </div>
+
+      <div class="bench-grid">
+        <form class="inputs" id="f" novalidate>
+          <fieldset class="field">
+            <legend>Что нужно</legend>
+            <div class="seg seg-wide" id="mode">
+              <label><input type="radio" name="mode" value="upgrade" checked><span>Улучшить мой ПК</span></label>
+              <label><input type="radio" name="mode" value="build"><span>Собрать с&nbsp;нуля</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field" id="own">
+            <legend>Твой компьютер</legend>
+            <label class="row" for="cpu"><span>Процессор</span><select id="cpu" name="cpu"></select></label>
+            <label class="row" for="gpu"><span>Видеокарта</span><select id="gpu" name="gpu"></select></label>
+            <div class="row">
+              <span id="ram-label">Память</span>
+              <div class="seg" role="radiogroup" aria-labelledby="ram-label" id="ram"></div>
+            </div>
+            <label class="row" for="hz"><span>Монитор</span><select id="hz" name="hz"></select></label>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Игра</legend>
+            <div class="seg seg-grid" id="game"></div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Уровень</legend>
+            <div class="seg seg-grid" id="level"></div>
+            <label class="row" id="hours-row" for="hours">
+              <span>Часов в&nbsp;игре</span>
+              <input id="hours" name="hours" type="number" inputmode="numeric" min="0" step="10" value="400" autocomplete="off">
+            </label>
+            <p class="hint" id="level-hint" aria-live="polite"></p>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Бюджет</legend>
+            <label class="row" for="budget"><span>Не&nbsp;больше, ₽</span>
+              <input id="budget" name="budget" type="number" inputmode="numeric" min="0" step="1000" value="60000" autocomplete="off">
+            </label>
+            <input id="budget-range" type="range" min="0" max="450000" step="5000" value="60000" aria-label="Бюджет, ползунок">
+            <label class="check" id="monitor-row" hidden><input type="checkbox" id="need-monitor" name="mon" checked> Монитор тоже нужен</label>
+          </fieldset>
+        </form>
+
+        <div class="result" id="result" tabindex="-1" aria-labelledby="verdict-title">
+          <div class="verdict">
+            <p class="status" id="status"></p>
+            <h2 id="verdict-title"></h2>
+            <p class="why" id="why"></p>
+          </div>
+
+          <div class="readout" id="readout"></div>
+
+          <figure class="chain">
+            <figcaption>
+              <h3>Сколько кадров даёт каждая часть</h3>
+              <p class="muted" id="chain-note"></p>
+            </figcaption>
+            <div class="legend" id="chain-legend"></div>
+            <div class="chain-rows" id="chain"></div>
+          </figure>
+
+          <div class="buy" id="buy"></div>
+
+          <div class="vs" id="vs"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quiet" id="pros" aria-labelledby="pros-title">
+      <div class="quiet-head">
+        <h2 id="pros-title">На&nbsp;чём играют профи</h2>
+        <p class="muted">Данные prosettings.net, декабрь 2026. Видеокарты, которых нет в&nbsp;нашем справочнике, сравнить не&nbsp;получится.</p>
+      </div>
+      <table class="spec stacked pros-table">
+        <thead>
+          <tr><th scope="col">Игрок</th><th scope="col">Команда</th><th scope="col">Игра</th><th scope="col">Процессор</th><th scope="col">Видеокарта</th><th scope="col">Монитор</th><th scope="col" class="n">Гц</th><th scope="col"><span class="vh">Источник</span></th></tr>
+        </thead>
+        <tbody id="pros-body"></tbody>
+      </table>
+    </section>
+
+    <section class="quiet" id="levels" aria-labelledby="levels-title">
+      <div class="quiet-head">
+        <h2 id="levels-title">Три сборки</h2>
+        <p class="muted" id="levels-note"></p>
+      </div>
+      <table class="spec stacked levels-table">
+        <thead id="levels-head"></thead>
+        <tbody id="levels-body"></tbody>
+      </table>
+      <div class="money" id="money"></div>
+    </section>
+
+    <section class="quiet" id="sources" aria-labelledby="sources-title">
+      <div class="quiet-head">
+        <h2 id="sources-title">Откуда цифры</h2>
+      </div>
+      <dl class="sources">
+        <dt>Цены</dt>
+        <dd>Regard, 2&nbsp;декабря 2026. Берём самую дешёвую позицию в&nbsp;наличии, процессоры в&nbsp;OEM-версии. Если модели нет в&nbsp;продаже, её можно указать только как&nbsp;свою.</dd>
+        <dt>Видеокарты</dt>
+        <dd>Tom’s Hardware, 1080p, настройки «ультра». За&nbsp;100&nbsp;принята RTX&nbsp;4060. Где у&nbsp;Tom’s Hardware нет карты, взяты данные TechPowerUp для&nbsp;1080p. GTX&nbsp;1650&nbsp;оценена без&nbsp;источника.</dd>
+        <dt>Процессоры</dt>
+        <dd>Средний FPS по&nbsp;12&nbsp;играм у&nbsp;hardwaredealz. За&nbsp;100&nbsp;принят Ryzen&nbsp;5 7600. Для&nbsp;i3-10100F, Ryzen&nbsp;5 3600, i5-10400F, i5-13400F и&nbsp;Ryzen&nbsp;7 5700X3D источника нет, это оценка.</dd>
+        <dt>FPS в&nbsp;играх</dt>
+        <dd>Dota&nbsp;2: замеры Notebookcheck, 1080p, высокие настройки. CS2, Valorant и&nbsp;Fortnite: оценка. Все FPS на&nbsp;сайте примерные и&nbsp;для 1080p, реальные зависят от&nbsp;настроек и&nbsp;карты.</dd>
+        <dt>Как считаем</dt>
+        <dd>У&nbsp;процессора и&nbsp;видеокарты свой предел кадров, и&nbsp;игра идёт со&nbsp;скоростью меньшего из&nbsp;них. Монитор показывает не&nbsp;больше кадров в&nbsp;секунду, чем его частота в&nbsp;герцах. Подбор перебирает все сочетания деталей, которые влезают в&nbsp;бюджет, и&nbsp;берёт то, что&nbsp;ближе всего к&nbsp;цели уровня.</dd>
+        <dt>Профи</dt>
+        <dd>prosettings.net, страницы игроков, декабрь 2026.</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span translate="no">PC Level</span>
+    <span>Школьный проект</span>
+    <a href="a-show.html">Страница для&nbsp;жюри</a>
+  </footer>
+
+  <a class="dock" id="dock" href="#result" hidden></a>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/engine.js"></script>
+  <script src="a-shared.js"></script>
+  <script src="a-site.js"></script>
+</body>
+</html>

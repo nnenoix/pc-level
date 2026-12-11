@@ -1,0 +1,158 @@
+/* tastemaker · macro: 7 Product Demo / Workbench · nav: N2 quiet bar (3 anchors + jury link) · hero: none, the working picker is the first screen · features: live result (verdict, oversized FPS readout, TPU-style part bars with goal ticks, buy table, you-vs-pros bars), F6 spec tables below · cta: C4 sticky result bar on phones · footer: Ft2 inline · jury: loop drawing with numbered part buttons, load toggle, Hz scrubber, price stacks · mood: technical, light · palette: generate_palette.py --mood technical --mode light --seed 11, extra tokens muted/neutral/warm/hot/primary-strong checked with check_contrast.py --matrix · font: Fira Sans 400/500/600, tabular figures · motion: jury loop only (flow 1.6s, fans, heat stagger 400ms, all pausable, off under reduced motion), press 120ms, phone bar 200ms
+   critique: ShowTell 4 · Phil 4 · Hier 4 · Spec 5 · Restr 4 · Var 5 · ColorHarm 4 · MoodTone 4 · Type 4 · Spatial 4 · Pref 4 */
+
+:root {
+  --text: #141b23;
+  --muted: #4e5a68;
+  --bg: #f8fbff;
+  --white: #ffffff;
+  --surface: #ebf2f9;
+  --border: #dbe1e8;
+  --primary: #2e75b5;
+  --primary-strong: #245f94;
+  --on-primary: #ffffff;
+  --secondary: #c9e1fa;
+  --accent: #b35568;
+  --neutral: #7d8a99;
+  --warm: #c37583;
+  --hot: #973a4e;
+
+  --font: "Fira Sans", "Segoe UI", system-ui, sans-serif;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s6: 24px;
+  --s8: 32px;
+  --s12: 48px;
+  --s16: 64px;
+  --s24: 96px;
+
+  --r: 4px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-move: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { overflow-x: clip; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1rem/1.5 var(--font);
+  font-variant-numeric: tabular-nums;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+p { margin: 0; }
+
+a { color: var(--primary-strong); text-underline-offset: 0.18em; }
+a:hover { color: var(--text); }
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: var(--s4);
+  top: -100px;
+  background: var(--white);
+  padding: var(--s2) var(--s3);
+  z-index: 10;
+}
+.skip:focus { top: var(--s2); }
+
+.vh {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.muted { color: var(--muted); }
+
+/* Segmented radio group: one control, several exclusive options. */
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--neutral);
+  border-radius: var(--r);
+  background: var(--white);
+  padding: 0;
+  margin: 0;
+}
+.seg label {
+  position: relative;
+  display: flex;
+}
+.seg input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.seg span {
+  display: block;
+  padding: 9px var(--s3);
+  min-height: 40px;
+  white-space: nowrap;
+  font-size: 0.9375rem;
+  color: var(--text);
+  border-right: 1px solid var(--border);
+}
+.seg label:last-child span { border-right: 0; }
+.seg input:checked + span {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.seg input:focus-visible + span {
+  outline: 2px solid var(--text);
+  outline-offset: -4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .seg input:not(:checked):hover + span { background: var(--surface); }
+}
+
+.btn {
+  font: 500 0.9375rem/1 var(--font);
+  min-height: 40px;
+  padding: 0 var(--s4);
+  border-radius: var(--r);
+  border: 1px solid var(--neutral);
+  background: var(--white);
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: transform 120ms var(--ease-out), background-color 120ms var(--ease-out);
+}
+.btn:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: var(--surface); }
+}
+.btn[aria-pressed="true"] {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: background-color 120ms linear; }
+  .btn:active { transform: none; }
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Варианты рендера: A, B, C</title>
+  <style>
+    body { margin: 0; background: #2a2b2f; color: #ececee; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; padding: 20px 12px 30px; }
+    .col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    h2 { margin: 0; font-size: 20px; }
+    .col p { margin: 0; color: #a3a7ae; font-size: 13px; }
+    .phone-box { width: 312px; height: 560px; overflow: hidden; border-radius: 26px; box-shadow: 0 0 0 7px #0b0c0f; background: #000; }
+    .phone { width: 390px; height: 700px; border: 0; transform: scale(0.8); transform-origin: 0 0; }
+  </style>
+</head>
+<body>
+  <div class="row">
+    <div class="col"><h2>A</h2><p>чёрный корпус, белая подсветка</p><div class="phone-box"><iframe class="phone" src="show.html?still=rtx-a" title="Вариант A"></iframe></div></div>
+    <div class="col"><h2>B</h2><p>белый корпус, тёмный фон</p><div class="phone-box"><iframe class="phone" src="show.html?still=rtx-b" title="Вариант B"></iframe></div></div>
+    <div class="col"><h2>C</h2><p>чёрный корпус, фиолетовый свет и дым</p><div class="phone-box"><iframe class="phone" src="show.html?still=rtx-c" title="Вариант C"></iframe></div></div>
+  </div>
+</body>
+</html>

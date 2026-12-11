@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PC Level: где твой компьютер теряет кадры</title>
+  <meta name="description" content="Разбор по шагам: сколько кадров теряется на мониторе 60 Гц, какая деталь тормозит, сколько стоит каждый уровень. В конце подбор для твоего ПК.">
+  <meta name="theme-color" content="#fff7f1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath fill=%22%23966541%22 d=%22M1 10h4v6H1zM6 5h4v11H6zM11 0h4v16h-4z%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500..700&family=Nunito:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="b-base.css">
+  <link rel="stylesheet" href="b-site.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<div class="page">
+  <header class="rail">
+    <a class="wordmark" href="#frames" aria-label="PC Level, в начало"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>PC Level</a>
+    <nav class="chapters" aria-label="Главы">
+      <ol>
+        <li><a href="#frames">Кадры</a></li>
+        <li><a href="#hz">Герцы</a></li>
+        <li><a href="#limit">Узкое место</a></li>
+        <li><a href="#help">Что помогает</a></li>
+        <li><a href="#money">Деньги</a></li>
+        <li><a href="#pros">Профи</a></li>
+        <li><a href="#picker">Подбор</a></li>
+      </ol>
+    </nav>
+    <a class="rail-jury" href="b-show.html">Версия для жюри</a>
+    <a class="rail-go" href="#picker">К подбору</a>
+  </header>
+
+  <main id="main">
+    <section class="beat hero" id="frames" aria-labelledby="h-frames">
+      <h1 id="h-frames">Компьютер выдаёт <span data-v="fps">185</span>&nbsp;кадров, монитор показывает&nbsp;<span data-v="hz">60</span></h1>
+      <p class="lede">Это CS2 на&nbsp;<span data-v="cpu">Core i5-10400F</span> с&nbsp;<span data-v="gpu">GTX 1660 Super</span> и&nbsp;монитором на&nbsp;60&nbsp;Гц. Ниже разберём, где теряется скорость и&nbsp;что её&nbsp;возвращает, а&nbsp;в&nbsp;конце посчитаем то&nbsp;же для&nbsp;твоего компьютера.</p>
+      <p class="hero-act"><a class="button" href="#picker">Посчитать мой ПК</a></p>
+      <figure class="strip" aria-labelledby="strip-cap">
+        <div class="strip-row">
+          <p class="strip-label"><b>Видеокарта</b> отдаёт <span data-v="fps">185</span>&nbsp;кадров в&nbsp;секунду</p>
+          <svg class="strip-svg" id="strip-gpu" viewBox="0 0 1000 56" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </div>
+        <svg class="strip-links" id="strip-links" viewBox="0 0 1000 36" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="strip-row">
+          <svg class="strip-svg" id="strip-mon" viewBox="0 0 1000 56" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <p class="strip-label"><b>Монитор</b> обновляется <span data-v="hz">60</span>&nbsp;раз в&nbsp;секунду</p>
+        </div>
+        <div class="strip-axis" aria-hidden="true"><span>0&nbsp;мс</span><span>50&nbsp;мс</span><span>100&nbsp;мс</span></div>
+        <figcaption class="caption" id="strip-cap">Показаны первые 100&nbsp;мс. Видеокарта отдала <span data-v="gpu100">19</span>&nbsp;кадров, экран успел показать <span data-v="mon100">6</span>, остальные <span data-v="lost100">13</span> до&nbsp;тебя не&nbsp;дошли. FPS здесь и&nbsp;дальше оценочные, для&nbsp;1080p.</figcaption>
+      </figure>
+    </section>
+
+    <section class="beat" id="hz" aria-labelledby="h-hz">
+      <h2 id="h-hz">Монитор 60&nbsp;Гц меняет кадр раз в&nbsp;16,7&nbsp;мс, монитор 360&nbsp;Гц раз в&nbsp;2,8&nbsp;мс</h2>
+      <p class="lede">Соперник выходит из-за угла. Монитор рисует его только в&nbsp;момент обновления, а&nbsp;между обновлениями держит старый кадр. Подвигай время и&nbsp;посмотри, когда соперника видно на&nbsp;каждом мониторе.</p>
+      <figure class="hz-fig">
+        <div class="lanes" id="lanes"></div>
+        <div class="scrub">
+          <div class="scrub-row">
+            <label for="t">Прошло с&nbsp;начала движения</label>
+            <output id="t-out" for="t" class="num">15,0&nbsp;мс</output>
+          </div>
+          <div class="scrub-row">
+            <input type="range" id="t" min="0" max="50" step="0.5" value="15">
+            <button type="button" class="button plain" id="t-play">Проиграть медленно</button>
+          </div>
+        </div>
+        <figcaption class="caption">Пунктир: где соперник на&nbsp;самом деле. Заливка: что видно на&nbsp;экране. Бледные силуэты остались от&nbsp;прошлых обновлений. Скорость на&nbsp;схеме условная, а&nbsp;длительность кадра точная: 1000&nbsp;мс, делённые на&nbsp;частоту монитора.</figcaption>
+      </figure>
+    </section>
+
+    <section class="beat" id="limit" aria-labelledby="h-limit">
+      <h2 id="h-limit">В&nbsp;каждой из&nbsp;четырёх игр всё упирается в&nbsp;монитор</h2>
+      <p class="lede">Тот&nbsp;же компьютер и&nbsp;три предела в&nbsp;каждой игре: сколько кадров успевает подготовить процессор, сколько нарисовать видеокарта и&nbsp;сколько покажет монитор. До&nbsp;экрана доходит меньшее из&nbsp;трёх чисел.</p>
+      <figure class="limit-fig">
+        <fieldset class="seg-switch">
+          <legend>Монитор</legend>
+          <label><input type="radio" name="mon" value="60" checked><span>60&nbsp;Гц, как сейчас</span></label>
+          <label><input type="radio" name="mon" value="165"><span>165&nbsp;Гц за&nbsp;<span data-v="mon165">7&nbsp;370&nbsp;₽</span></span></label>
+        </fieldset>
+        <ul class="legend" aria-hidden="true">
+          <li><i class="k-cpu"></i>Процессор</li>
+          <li><i class="k-gpu"></i>Видеокарта</li>
+          <li><i class="k-mon"></i>Монитор</li>
+        </ul>
+        <div class="limits" id="limits"></div>
+        <figcaption class="caption" id="limit-cap" aria-live="polite"></figcaption>
+      </figure>
+    </section>
+
+    <section class="beat" id="help" aria-labelledby="h-help">
+      <h2 id="h-help">Для «Любителя» этому ПК хватит монитора за&nbsp;<span data-v="help-amateur">7&nbsp;370&nbsp;₽</span></h2>
+      <p class="lede">У&nbsp;каждого уровня своя цель: FPS, частота монитора и&nbsp;объём памяти. Подбор перебирает детали из&nbsp;справочника и&nbsp;ищет самый дешёвый способ до&nbsp;неё дотянуть. Вот его ответы для&nbsp;того&nbsp;же компьютера.</p>
+      <figure class="rline-fig">
+        <div class="rline" id="rline"></div>
+        <figcaption class="caption" id="rline-cap"></figcaption>
+      </figure>
+    </section>
+
+    <section class="beat" id="money" aria-labelledby="h-money">
+      <h2 id="h-money">Между сборками за&nbsp;<span data-v="b-novice">114&nbsp;650</span> и&nbsp;<span data-v="b-pro">316&nbsp;490&nbsp;₽</span> разница почти целиком в&nbsp;четырёх деталях</h2>
+      <p class="lede">Три компьютера с&nbsp;нуля, по&nbsp;одному на&nbsp;уровень, в&nbsp;ценах Regard. Длина полосы равна цене.</p>
+      <figure class="money-fig">
+        <ul class="legend" aria-hidden="true">
+          <li><i class="k-gpu"></i>Видеокарта</li>
+          <li><i class="k-mon"></i>Монитор</li>
+          <li><i class="k-ram"></i>Память</li>
+          <li><i class="k-cpu"></i>Процессор</li>
+          <li><i class="k-rest"></i>Плата, блок питания, SSD, корпус, кулер</li>
+        </ul>
+        <div class="bb" id="builds"></div>
+        <div class="diff">
+          <p class="diff-big num"><span data-v="share">96</span>%</p>
+          <p class="diff-text" id="diff-text"></p>
+        </div>
+        <figcaption class="caption">Охлаждение во&nbsp;всех трёх сборках одно и&nbsp;то&nbsp;же: башенный кулер за&nbsp;<span data-v="cooler">1&nbsp;540&nbsp;₽</span>. FPS для&nbsp;CS2, оценка для&nbsp;1080p.</figcaption>
+      </figure>
+    </section>
+
+    <section class="beat" id="pros" aria-labelledby="h-pros">
+      <h2 id="h-pros">У&nbsp;всех девяти профи из&nbsp;нашего списка монитор от&nbsp;<span data-v="pro-min">400</span>&nbsp;Гц</h2>
+      <p class="lede">Чем выше частота монитора, тем длиннее полоса. Пунктир отмечает, с&nbsp;какой частоты начинается каждый уровень на&nbsp;этом сайте: 60, 144 и&nbsp;360&nbsp;Гц.</p>
+      <figure class="pros-fig">
+        <div class="pbars" id="pbars"></div>
+        <div class="pros-table-wrap">
+          <table class="pros-table" aria-describedby="pros-src">
+            <thead><tr><th scope="col">Игрок</th><th scope="col">Игра</th><th scope="col">Видеокарта</th><th scope="col">Монитор</th></tr></thead>
+            <tbody id="pros-body"></tbody>
+          </table>
+          <p class="caption" id="pros-src">Железо игроков по&nbsp;данным prosettings.net, декабрь 2026.</p>
+        </div>
+      </figure>
+    </section>
+
+    <section class="beat picker" id="picker" aria-labelledby="h-picker">
+      <h2 id="h-picker">Теперь твой компьютер</h2>
+      <p class="lede">Выбери, что стоит у&nbsp;тебя, или собери компьютер с&nbsp;нуля. Подбор уложится в&nbsp;бюджет, который ты укажешь.</p>
+      <div class="pick">
+        <form class="pick-form" id="pick-form" novalidate>
+          <fieldset class="seg-switch mode">
+            <legend>Что считаем</legend>
+            <label><input type="radio" name="mode" value="upgrade" checked><span>Улучшить свой</span></label>
+            <label><input type="radio" name="mode" value="build"><span>Собрать с&nbsp;нуля</span></label>
+          </fieldset>
+
+          <div class="fields" data-for="upgrade">
+            <div class="field"><label for="u-cpu">Процессор</label><select id="u-cpu" name="cpu"></select></div>
+            <div class="field"><label for="u-gpu">Видеокарта</label><select id="u-gpu" name="gpu"></select></div>
+            <div class="field half"><label for="u-ram">Память</label><select id="u-ram" name="ram"></select></div>
+            <div class="field half"><label for="u-hz">Монитор</label><select id="u-hz" name="hz"></select></div>
+          </div>
+
+          <div class="fields" data-for="build" hidden>
+            <fieldset class="field radios">
+              <legend>Уровень</legend>
+              <div class="radio-list" id="b-level"></div>
+            </fieldset>
+            <label class="check"><input type="checkbox" id="b-mon" name="mon" checked> Монитор тоже нужен</label>
+          </div>
+
+          <div class="fields">
+            <div class="field"><label for="game">Игра</label><select id="game" name="game"></select></div>
+            <fieldset class="field radios" data-for="upgrade">
+              <legend>Уровень</legend>
+              <div class="radio-list" id="u-level"></div>
+            </fieldset>
+            <div class="field half" data-for="upgrade" id="hours-field"><label for="hours">Часов в&nbsp;игре</label><input id="hours" name="hours" type="number" inputmode="numeric" min="0" step="10" value="800" autocomplete="off"></div>
+            <div class="field half"><label for="budget">Бюджет, ₽</label><input id="budget" name="budget" type="number" inputmode="numeric" min="0" step="1000" value="30000" autocomplete="off"></div>
+          </div>
+          <button class="button" type="submit">Посчитать</button>
+        </form>
+        <div class="result" id="result" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<footer class="foot">
+  <p id="foot-note">Цены Regard на&nbsp;2&nbsp;декабря 2026. FPS оценочные, для&nbsp;1080p, по&nbsp;данным Tom's Hardware, TechPowerUp, hardwaredealz и&nbsp;Notebookcheck. Железо профи: prosettings.net. <a href="b-show.html">Версия для&nbsp;жюри</a></p>
+</footer>
+<script src="../js/data.js"></script>
+<script src="../js/engine.js"></script>
+<script src="b-common.js"></script>
+<script src="b-site.js"></script>
+</body>
+</html>

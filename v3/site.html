@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PC Level: что докупить к компьютеру</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <script>if (new URLSearchParams(location.search).get('theme') === 'light') document.documentElement.dataset.theme = 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="logo" href="site.html">PC Level</a>
+      <nav class="nav" aria-label="Разделы">
+        <a href="#top" aria-current="page">Подбор</a>
+        <a href="#builds">Три сборки</a>
+        <a href="#pros">Железо профи</a>
+        <a href="#sources">Откуда цифры</a>
+      </nav>
+      <a class="jury" href="show.html">Для жюри</a>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <div class="head">
+      <h1>Что докупить к&nbsp;компьютеру</h1>
+      <div class="mode" role="radiogroup" aria-label="Что нужно">
+        <label><input type="radio" name="mode" value="upgrade" checked><span>Улучшить мой&nbsp;ПК</span></label>
+        <label><input type="radio" name="mode" value="build"><span>Собрать с&nbsp;нуля</span></label>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="col">
+        <section class="card filters" aria-label="Игра и уровень">
+          <fieldset class="f-game">
+            <legend>Игра</legend>
+            <div class="seg" id="games"></div>
+          </fieldset>
+          <div class="f">
+            <label for="level">Уровень</label>
+            <select id="level">
+              <option value="hours">По часам в игре</option>
+              <option value="novice">Новичок</option>
+              <option value="amateur">Любитель</option>
+              <option value="pro">Киберспортсмен</option>
+            </select>
+          </div>
+          <div class="f" id="hours-f">
+            <label for="hours">Часов в игре</label>
+            <input id="hours" type="number" inputmode="numeric" min="0" step="50" value="400">
+          </div>
+          <div class="f">
+            <label for="budget">Бюджет, ₽</label>
+            <input id="budget" type="number" inputmode="numeric" min="0" step="5000" value="60000">
+          </div>
+          <label class="f-check" id="mon-f" hidden><input type="checkbox" id="need-mon" checked> Нужен монитор</label>
+        </section>
+
+        <section class="card parts" aria-labelledby="parts-h">
+          <div class="parts-head">
+            <h2 id="parts-h">Твой компьютер</h2>
+            <p class="level-line" id="level-line"></p>
+          </div>
+          <div id="rows"></div>
+        </section>
+      </div>
+
+      <aside class="card total" id="total" aria-live="polite" aria-labelledby="total-h"></aside>
+    </div>
+
+    <section class="card sec" id="builds" aria-labelledby="builds-h">
+      <div class="sec-head">
+        <h2 id="builds-h"></h2>
+        <p>Лучшее, что даёт типичный бюджет уровня, вместе с&nbsp;монитором. Охлаждение во&nbsp;всех трёх воздушное.</p>
+      </div>
+      <div class="cmp-wrap" tabindex="0" role="region" aria-labelledby="builds-h"><table class="cmp" id="cmp"></table></div>
+    </section>
+
+    <section class="card sec" id="pros" aria-labelledby="pros-h">
+      <div class="sec-head">
+        <h2 id="pros-h">На&nbsp;чём играют профи</h2>
+        <p id="pros-sub"></p>
+      </div>
+      <div id="pro-list"></div>
+    </section>
+
+    <section class="card sec" id="sources" aria-labelledby="sources-h">
+      <div class="sec-head"><h2 id="sources-h">Откуда цифры</h2></div>
+      <dl class="src">
+        <div><dt>Цены</dt><dd>Regard, <span id="price-date"></span>: самая дешёвая подходящая позиция в&nbsp;наличии, процессоры в&nbsp;OEM-версии. Фото товаров оттуда&nbsp;же.</dd></div>
+        <div><dt>Видеокарты</dt><dd>Tom’s Hardware, 1080p, настройки «ультра», за&nbsp;100 принята RTX&nbsp;4060. Где у&nbsp;Tom’s Hardware нет карты, взяты данные TechPowerUp.</dd></div>
+        <div><dt>Процессоры</dt><dd>Средний FPS по&nbsp;12 играм у&nbsp;hardwaredealz, за&nbsp;100 принят Ryzen&nbsp;5 7600.</dd></div>
+        <div><dt>FPS в&nbsp;играх</dt><dd>Dota&nbsp;2: замеры Notebookcheck, 1080p. CS2, Valorant и&nbsp;Fortnite: оценка. Реальный FPS зависит от&nbsp;настроек и&nbsp;карты.</dd></div>
+        <div><dt>Профи</dt><dd><a href="https://prosettings.net/" target="_blank" rel="noopener">prosettings.net</a>, страницы игроков, декабрь 2026.</dd></div>
+        <div><dt>Фото игроков</dt><dd id="credits"></dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="foot wrap">PC Level, школьный проект. <a href="show.html">Страница для жюри</a></footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/engine.js"></script>
+  <script src="catalog.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

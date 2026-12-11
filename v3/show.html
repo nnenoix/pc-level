@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PC Level для жюри: водяное охлаждение</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="show.css">
+  <script>if (new URLSearchParams(location.search).get('theme') === 'light') document.documentElement.dataset.theme = 'light';</script>
+</head>
+<body>
+  <header class="bar">
+    <span class="logo">PC Level</span>
+    <a href="site.html">Подбор железа</a>
+  </header>
+
+  <main>
+    <h1>Как вода охлаждает игровой компьютер</h1>
+
+    <figure class="loop">
+      <div class="stage full" id="stage">
+        <div class="frame">
+          <video id="video" src="media/loop.mp4" poster="media/loop-poster.jpg" muted loop playsinline autoplay preload="auto" aria-describedby="loop-cap"></video>
+          <div class="tags" id="tags" aria-hidden="true"></div>
+        </div>
+        <button class="pause" id="pause" type="button">Пауза</button>
+      </div>
+      <figcaption id="loop-cap">
+        <p class="legend"><span class="li"><span class="k cold"></span>холодная</span> <span class="li"><span class="k warm"></span>тёплая</span> <span class="li"><span class="k hot"></span>горячая</span></p>
+        <p>Насос гонит воду через видеокарту и процессор, они её нагревают. В радиаторе под крышей вентиляторы её остужают, и круг повторяется.</p>
+      </figcaption>
+    </figure>
+
+    <section class="sec" aria-labelledby="hz-h">
+      <h2 id="hz-h">Что видит игрок на 60, 144 и&nbsp;360&nbsp;Гц</h2>
+      <p class="sub">На всех трёх полосах соперник выбегает из-за угла с&nbsp;одинаковой скоростью. Монитор показывает его только в&nbsp;момент нового кадра. Замедлено в&nbsp;25&nbsp;раз.</p>
+      <p class="legend"><span class="li"><span class="k shown"></span>что на экране</span> <span class="li"><span class="k real"></span>где соперник на самом деле</span></p>
+      <div class="lanes" id="lanes"></div>
+      <button class="ghost" id="hz-pause" type="button">Пауза</button>
+      <p class="sub">На 360&nbsp;Гц новый кадр приходит в&nbsp;6&nbsp;раз чаще, чем на&nbsp;60&nbsp;Гц, поэтому соперника видно раньше. Но только если компьютер выдаёт не&nbsp;меньше 360&nbsp;кадров в&nbsp;секунду.</p>
+    </section>
+
+    <section class="sec" aria-labelledby="b-h">
+      <h2 id="b-h">Три сборки для CS2</h2>
+      <div class="builds" id="builds"></div>
+      <h3 class="h3" id="diff-h"></h3>
+      <div class="diff" id="diff"></div>
+      <p class="sub">FPS примерные, 1080p. Цены Regard на <span id="price-date"></span>. Во&nbsp;всех трёх сборках воздушное охлаждение: башенный кулер за&nbsp;<span id="cooler-price"></span>.</p>
+    </section>
+
+    <a class="cta" href="site.html">Посчитать для своего компьютера</a>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/engine.js"></script>
+  <script src="catalog.js"></script>
+  <script src="show.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+/* b-show: страница для жюри с телефона. Токены и общие графики в b-base.css. */
+
+.j-top {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; justify-content: space-between; align-items: center; gap: var(--s-4);
+  padding: var(--s-2) var(--s-4); min-height: 56px;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+}
+.j-top a { font-weight: 800; display: inline-flex; align-items: center; min-height: 44px; }
+.j { max-width: 34rem; margin: 0 auto; padding: 0 var(--s-4); }
+.j-intro { padding: var(--s-12) 0 var(--s-8); display: grid; gap: var(--s-4); }
+.j-intro h1 { font-size: clamp(1.875rem, 1.4rem + 2vw, 2.5rem); line-height: 1.12; }
+.j-intro .lede { font-size: 1.0625rem; color: var(--muted); }
+.j-beat { padding: var(--s-12) 0; border-top: 1px solid var(--border); display: grid; gap: var(--s-4); }
+.j-beat h2 { font-size: clamp(1.375rem, 1.1rem + 1vw, 1.625rem); }
+.j-beat > p { color: var(--muted); }
+.j-beat figure { margin: var(--s-2) 0 0; display: grid; gap: var(--s-4); }
+
+/* Водянка */
+.loop-svg { display: block; width: 100%; height: auto; }
+.loop-svg .case { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.loop-svg .board { fill: var(--bg); stroke: var(--border); }
+.loop-svg .ram rect { fill: var(--border); stroke: var(--line); stroke-width: 0.75; }
+.loop-svg .rad-core { fill: var(--secondary); stroke: var(--line); }
+.loop-svg .rad-tank { fill: var(--c-cpu); }
+.loop-svg .fins line { stroke: var(--line); stroke-width: 0.75; opacity: 0.6; }
+.loop-svg .fan-ring { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
+.loop-svg .fan-blades path { fill: var(--line); }
+.loop-svg .fan-hub { fill: var(--c-cpu); }
+.loop-svg .pcb { fill: var(--c-cpu); }
+.loop-svg .block { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
+.loop-svg .terminal { fill: var(--text); }
+.loop-svg .chan { opacity: 0.55; }
+.loop-svg .chan.warm { fill: var(--t-warm); }
+.loop-svg .chan.hot { fill: var(--t-hot); }
+.loop-svg .res { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
+.loop-svg .res-fill { fill: var(--t-cold); opacity: 0.4; }
+.loop-svg .cap { fill: var(--c-cpu); }
+.loop-svg .pump { fill: var(--c-cpu); }
+.loop-svg .tube { fill: none; stroke-width: 8; stroke-linecap: butt; stroke-linejoin: round; }
+.loop-svg .tube.cold { stroke: var(--t-cold); }
+.loop-svg .tube.warm { stroke: var(--t-warm); }
+.loop-svg .tube.hot { stroke: var(--t-hot); }
+.loop-svg .flow { fill: none; stroke: var(--bg); stroke-width: 2; stroke-dasharray: 3 11; opacity: 0.75; }
+.loop-svg .fit { fill: var(--text); }
+.loop-svg .drop { fill: var(--bg); stroke: var(--text); stroke-width: 2; }
+.loop-svg .nums circle { fill: var(--text); }
+.loop-svg .nums text { fill: var(--bg); font: 800 12px var(--font-body); text-anchor: middle; }
+.loop-svg .exhaust path { fill: none; stroke: var(--t-warm); stroke-width: 2; stroke-linecap: round; }
+.loop-svg .exhaust text { fill: var(--muted); font: 600 12px var(--font-body); }
+
+.legend.temp .k-cold { background: var(--t-cold); }
+.legend.temp .k-warm { background: var(--t-warm); }
+.legend.temp .k-hot { background: var(--t-hot); }
+.legend.temp i { height: 6px; width: 18px; border-radius: 3px; }
+
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: var(--s-2); }
+.steps li {
+  counter-increment: s; position: relative; padding-left: 36px; min-height: 24px;
+  color: var(--muted);
+}
+.steps li::before {
+  content: counter(s); position: absolute; left: 0; top: 0;
+  width: 24px; height: 24px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--border); color: var(--text); font: 800 13px/1 var(--font-body);
+}
+.steps li b { color: var(--text); font-weight: 800; }
+.steps li[aria-current="step"] { color: var(--text); }
+.steps li[aria-current="step"]::before { background: var(--text); color: var(--bg); }
+.loop-ctl { margin: 0; }
+
+/* Поток: штрихи бегут по трубкам, вентиляторы крутятся, капля идёт по кругу */
+.loop.flowing .flow { animation: flow 0.9s linear infinite; }
+.loop.flowing .fan-blades { animation: spin 1.6s linear infinite; transform-box: fill-box; transform-origin: center; }
+.loop.paused .flow, .loop.paused .fan-blades { animation-play-state: paused; }
+@keyframes flow { to { stroke-dashoffset: -14; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.j-end { padding: var(--s-12) 0 var(--s-16); border-top: 1px solid var(--border); display: grid; gap: var(--s-6); justify-items: start; }
+.j-end p { font-size: 1.125rem; }
+.j-foot { padding: var(--s-6) var(--s-4) var(--s-12); border-top: 1px solid var(--border); font-size: var(--fs-small); color: var(--muted); }
+.j-foot p { max-width: 34rem; margin: 0 auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .loop.flowing .flow, .loop.flowing .fan-blades { animation: none; }
+  .loop-svg .drop, .loop-ctl { display: none; }
+}

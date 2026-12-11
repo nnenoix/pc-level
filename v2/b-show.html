@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PC Level для жюри: охлаждение, герцы, сборки</title>
+  <meta name="description" content="Коротко для жюри: как водянка уносит тепло, что видно на мониторах 60, 144 и 360 Гц, чем отличаются сборки трёх уровней.">
+  <meta name="theme-color" content="#fff7f1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath fill=%22%23966541%22 d=%22M1 10h4v6H1zM6 5h4v11H6zM11 0h4v16h-4z%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500..700&family=Nunito:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="b-base.css">
+  <link rel="stylesheet" href="b-show.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="j-top">
+  <span class="wordmark"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>PC Level</span>
+  <a href="b-site.html#picker">Открыть подбор</a>
+</header>
+<main id="main" class="j">
+  <section class="j-intro">
+    <h1>Сборка киберспортсмена стоит <span data-v="pro-cost">316&nbsp;490&nbsp;₽</span>. Вот за&nbsp;что</h1>
+    <p class="lede">Три картинки: как компьютер охлаждают, что видно на&nbsp;быстром мониторе и&nbsp;куда уходят деньги.</p>
+  </section>
+
+  <section class="j-beat" aria-labelledby="h-loop">
+    <h2 id="h-loop">Видеокарта и&nbsp;процессор греются, жидкость уносит тепло</h2>
+    <figure class="loop" id="loop">
+      <svg class="loop-svg" viewBox="0 0 360 470" role="img" aria-labelledby="loop-title">
+        <title id="loop-title">Кастомная водянка: бак с&nbsp;помпой, видеокарта, процессор, радиатор с&nbsp;тремя вентиляторами</title>
+        <g class="exhaust" aria-hidden="true">
+          <path d="M79 32c-4-5 4-9 0-14s4-9 0-14"/>
+          <path d="M158 32c-4-5 4-9 0-14s4-9 0-14"/>
+          <path d="M237 32c-4-5 4-9 0-14s4-9 0-14"/>
+          <text x="252" y="22">тёплый воздух</text>
+        </g>
+        <rect class="case" x="8" y="38" width="344" height="424" rx="10"/>
+        <rect class="board" x="40" y="150" width="210" height="130" rx="4"/>
+        <g class="ram"><rect x="196" y="168" width="7" height="64" rx="1"/><rect x="208" y="168" width="7" height="64" rx="1"/></g>
+        <!-- радиатор -->
+        <rect class="rad-tank" x="24" y="52" width="16" height="70" rx="3"/>
+        <rect class="rad-tank" x="276" y="52" width="16" height="70" rx="3"/>
+        <rect class="rad-core" x="40" y="52" width="236" height="70"/>
+        <g class="fins" id="fins"></g>
+        <g class="fans" id="fans"></g>
+        <!-- видеокарта -->
+        <rect class="pcb" x="32" y="292" width="230" height="44" rx="3"/>
+        <rect class="block" x="66" y="296" width="184" height="36" rx="4"/>
+        <rect class="chan warm" x="80" y="305" width="156" height="18" rx="9"/>
+        <rect class="terminal" x="250" y="284" width="20" height="60" rx="3"/>
+        <!-- процессор -->
+        <rect class="block" x="122" y="172" width="56" height="56" rx="6"/>
+        <circle class="chan hot" cx="150" cy="200" r="16"/>
+        <!-- бак и помпа -->
+        <rect class="res" x="300" y="160" width="32" height="200" rx="6"/>
+        <rect class="res-fill" x="303" y="190" width="26" height="167" rx="4"/>
+        <rect class="cap" x="296" y="152" width="40" height="9" rx="2"/>
+        <rect class="pump" x="294" y="360" width="44" height="36" rx="4"/>
+        <!-- трубки -->
+        <g id="tubes"></g>
+        <circle class="drop" id="drop" r="5" cx="294" cy="380"/>
+        <g class="nums" aria-hidden="true">
+          <g transform="translate(316 422)"><circle r="10"/><text y="4">1</text></g>
+          <g transform="translate(52 356)"><circle r="10"/><text y="4">2</text></g>
+          <g transform="translate(104 200)"><circle r="10"/><text y="4">3</text></g>
+          <g transform="translate(200 137)"><circle r="10"/><text y="4">4</text></g>
+          <g transform="translate(336 122)"><circle r="10"/><text y="4">5</text></g>
+        </g>
+      </svg>
+      <ul class="legend temp" aria-hidden="true">
+        <li><i class="k-cold"></i>холодная</li>
+        <li><i class="k-warm"></i>нагрелась от&nbsp;видеокарты</li>
+        <li><i class="k-hot"></i>ещё горячее после процессора</li>
+      </ul>
+      <ol class="steps" id="steps">
+        <li><b>Помпа</b> гонит холодную жидкость из&nbsp;бака к&nbsp;видеокарте.</li>
+        <li><b>Видеокарта</b> отдаёт ей&nbsp;тепло, жидкость теплеет.</li>
+        <li><b>Процессор</b> греет её&nbsp;ещё сильнее.</li>
+        <li><b>Радиатор</b> продувают вентиляторы: жидкость остывает, а&nbsp;тёплый воздух уходит из&nbsp;корпуса.</li>
+        <li><b>Бак</b> принимает остывшую жидкость, и&nbsp;круг начинается снова.</li>
+      </ol>
+      <p class="loop-ctl"><button type="button" class="button plain" id="loop-btn" aria-pressed="false">Остановить поток</button></p>
+      <figcaption class="caption">Так устроена кастомная водянка с&nbsp;жёсткими трубками. В&nbsp;сборках на&nbsp;нашем сайте водянки нет: там башенный кулер за&nbsp;<span data-v="cooler">1&nbsp;540&nbsp;₽</span>.</figcaption>
+    </figure>
+  </section>
+
+  <section class="j-beat" aria-labelledby="h-hz">
+    <h2 id="h-hz">На&nbsp;360&nbsp;Гц кадр меняется каждые 2,8&nbsp;мс</h2>
+    <p>На&nbsp;60&nbsp;Гц кадр держится 16,7&nbsp;мс. Соперник выходит из-за угла. Через 15&nbsp;мс после начала движения на&nbsp;60&nbsp;Гц его ещё не&nbsp;видно, а&nbsp;на&nbsp;144 и&nbsp;360&nbsp;Гц уже видно.</p>
+    <figure class="hz-fig">
+      <div class="lanes" id="lanes"></div>
+      <div class="scrub">
+        <div class="scrub-row">
+          <label for="t">Прошло времени</label>
+          <output id="t-out" for="t" class="num">15,0&nbsp;мс</output>
+        </div>
+        <div class="scrub-row">
+          <input type="range" id="t" min="0" max="50" step="0.5" value="15">
+          <button type="button" class="button plain" id="t-play">Проиграть</button>
+        </div>
+      </div>
+      <figcaption class="caption">Пунктир: где соперник на&nbsp;самом деле. Заливка: что видно на&nbsp;экране. Скорость на&nbsp;схеме условная, длительность кадра точная.</figcaption>
+    </figure>
+  </section>
+
+  <section class="j-beat" aria-labelledby="h-builds">
+    <h2 id="h-builds">Новичку хватит <span data-v="nov-cost">114&nbsp;650&nbsp;₽</span>, киберспортсмену нужно <span data-v="pro-cost">316&nbsp;490&nbsp;₽</span></h2>
+    <p>Три компьютера с&nbsp;нуля в&nbsp;ценах Regard. Длина полосы равна цене. <span data-v="share">96</span>% разницы приходится на&nbsp;видеокарту, монитор, память и&nbsp;процессор.</p>
+    <figure class="builds-fig">
+      <ul class="legend" aria-hidden="true">
+        <li><i class="k-gpu"></i>Видеокарта</li>
+        <li><i class="k-mon"></i>Монитор</li>
+        <li><i class="k-ram"></i>Память</li>
+        <li><i class="k-cpu"></i>Процессор</li>
+        <li><i class="k-rest"></i>Остальное</li>
+      </ul>
+      <div class="bb" id="builds"></div>
+      <figcaption class="caption">FPS в&nbsp;CS2, оценка для&nbsp;1080p.</figcaption>
+    </figure>
+  </section>
+
+  <section class="j-end">
+    <p>Сайт делает такой&nbsp;же расчёт для&nbsp;любого компьютера. Игрок вписывает процессор, видеокарту, память и&nbsp;монитор, а&nbsp;сайт оценивает FPS и&nbsp;подсказывает, что докупить в&nbsp;пределах бюджета. Если компьютера нет, сайт собирает его с&nbsp;нуля под&nbsp;уровень игрока.</p>
+    <a class="button" href="b-site.html#picker">Открыть подбор</a>
+  </section>
+</main>
+<footer class="j-foot">
+  <p>Цены Regard на&nbsp;2&nbsp;декабря 2026. FPS оценочные, для&nbsp;1080p. Железо профи: prosettings.net.</p>
+</footer>
+<script src="../js/data.js"></script>
+<script src="../js/engine.js"></script>
+<script src="b-common.js"></script>
+<script src="b-show.js"></script>
+</body>
+</html>

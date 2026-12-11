@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PC Level — чем отличаются компьютеры</title>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/show.css">
+</head>
+<body class="show">
+  <section class="s-hero">
+    <div class="s-hero-text">
+      <h1>Чем ПК киберспортсмена отличается от ПК новичка</h1>
+      <p class="muted">Покажем на одном компьютере. Смотри, потом листай вниз.</p>
+    </div>
+    <svg id="pc" class="pc" viewBox="0 0 360 470" role="img" aria-label="Компьютер с водяным охлаждением: жидкость бежит по трубкам">
+      <defs>
+        <linearGradient id="liq" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" style="stop-color: var(--liquid1)" />
+          <stop offset="1" style="stop-color: var(--liquid2)" />
+        </linearGradient>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="4" result="b" />
+          <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+        <clipPath id="res-clip"><rect x="292" y="142" width="30" height="186" rx="15" /></clipPath>
+      </defs>
+
+      <rect class="case" x="14" y="14" width="332" height="442" rx="22" />
+      <rect class="glass" x="26" y="26" width="308" height="418" rx="14" />
+      <rect class="mb" x="48" y="88" width="200" height="232" rx="8" />
+      <rect class="metal" x="60" y="100" width="48" height="14" rx="3" />
+      <rect class="metal" x="60" y="118" width="14" height="70" rx="3" />
+      <g class="ram">
+        <rect x="200" y="112" width="7" height="80" rx="2" /><rect x="211" y="112" width="7" height="80" rx="2" />
+        <rect x="222" y="112" width="7" height="80" rx="2" /><rect x="233" y="112" width="7" height="80" rx="2" />
+      </g>
+      <g class="ram-led">
+        <rect x="200" y="112" width="7" height="7" rx="2" /><rect x="211" y="112" width="7" height="7" rx="2" />
+        <rect x="222" y="112" width="7" height="7" rx="2" /><rect x="233" y="112" width="7" height="7" rx="2" />
+      </g>
+      <rect class="gpu" x="40" y="262" width="226" height="44" rx="6" />
+      <rect class="gpu-edge" x="40" y="302" width="226" height="4" rx="2" />
+
+      <path id="tube" class="tube" />
+      <path id="liquid" class="liquid" />
+      <path id="flow" class="flow" />
+      <g id="particles"></g>
+
+      <rect id="gpu-block" class="block" x="112" y="268" width="84" height="32" rx="6" />
+      <rect id="cpu-block" class="block" x="118" y="140" width="64" height="64" rx="10" />
+      <circle id="cpu-core" class="core" cx="150" cy="172" r="14" />
+
+      <g id="rad" class="rad-group">
+        <rect class="rad" x="54" y="36" width="252" height="40" rx="6" />
+        <g class="fan-wrap"><circle class="fan-ring" cx="96" cy="56" r="16" /><g class="fan"></g></g>
+        <g class="fan-wrap"><circle class="fan-ring" cx="180" cy="56" r="16" /><g class="fan"></g></g>
+        <g class="fan-wrap"><circle class="fan-ring" cx="264" cy="56" r="16" /><g class="fan"></g></g>
+      </g>
+
+      <rect class="res" x="290" y="140" width="34" height="190" rx="17" />
+      <g clip-path="url(#res-clip)"><rect id="res-fill" class="res-fill" x="292" y="328" width="30" height="0" /></g>
+      <rect class="shroud" x="26" y="352" width="308" height="92" />
+      <rect class="strip" x="26" y="352" width="308" height="3" />
+    </svg>
+    <ol class="chips" id="chips">
+      <li data-step="pump">Насос</li>
+      <li data-step="gpu">Видеокарта</li>
+      <li data-step="cpu">Процессор</li>
+      <li data-step="rad">Радиатор</li>
+    </ol>
+    <p class="s-note" id="pc-note">Мощное железо сильно греется. Водянка уносит тепло от процессора и видеокарты, поэтому они не сбрасывают частоты и кадры идут ровно весь матч.</p>
+  </section>
+
+  <section class="s-block reveal">
+    <h2>Что видит игрок</h2>
+    <p class="muted">Цель движется одинаково. Но монитор новичка обновляет картинку 60 раз в секунду, а киберспортсмена — 360. Замедлено в 8 раз, чтобы было видно каждый кадр.</p>
+    <canvas id="lanes" class="s-lanes" aria-label="Цель на мониторах 60, 144 и 360 Гц"></canvas>
+  </section>
+
+  <section class="s-block reveal" id="duel">
+    <h2>Кто увидит соперника первым</h2>
+    <p class="muted">Соперник выглянул из-за угла. На экране он появится только со следующим кадром. Замедлено в 100 раз.</p>
+    <div class="duel" id="duel-rows"></div>
+    <p class="s-big" id="duel-result"></p>
+    <button class="btn" type="button" id="duel-again">Ещё раз</button>
+  </section>
+
+  <section class="s-block reveal">
+    <h2>Три уровня</h2>
+    <p class="muted">Лучшая сборка в типичном бюджете уровня. Кадры — примерная оценка для Counter-Strike 2 в 1080p.</p>
+    <div class="tiers" id="tiers"></div>
+  </section>
+
+  <section class="s-block s-cta reveal">
+    <h2>Подбери свой ПК</h2>
+    <p class="muted">Введи своё железо: покажем, что докупить, а что можно оставить.</p>
+    <a class="btn btn-primary" id="to-site" href="index.html#pick">Открыть подбор</a>
+  </section>
+
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/lanes.js"></script>
+  <script src="js/show.js"></script>
+</body>
+</html>

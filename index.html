@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PC Level: подбор ПК по уровню игрока</title>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="./"><span class="brand-dot"></span>PC Level</a>
+      <nav class="nav">
+        <a href="#levels">Уровни</a>
+        <a href="#pick">Подбор</a>
+        <a href="#jury">Для жюри</a>
+      </nav>
+      <div class="theme-switch" role="group" aria-label="Вариант стиля">
+        <span class="theme-label">Стиль</span>
+        <button type="button" data-set-theme="neon">Неон</button>
+        <button type="button" data-set-theme="red">Красный</button>
+        <button type="button" data-set-theme="light">Светлый</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div>
+        <h1>Что докупить к&nbsp;твоему компьютеру для CS2, Valorant, Dota&nbsp;2 и&nbsp;Fortnite</h1>
+        <p class="lead">Укажи процессор, видеокарту, память и монитор или просто выбери уровень: новичок, любитель или киберспортсмен. Скажем, что докупить, а что можно оставить.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#pick">Проверить мой ПК</a>
+          <a class="btn" href="#levels">Сравнить уровни</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <canvas id="hero-lanes" aria-label="Одна и та же цель на мониторах 60, 144 и 360 Гц"></canvas>
+        <p class="caption">Одна и та же цель на разных мониторах. Замедлено в 8 раз: видно каждый кадр.</p>
+      </div>
+    </section>
+
+    <section id="levels" class="section wrap">
+      <h2 class="reveal">Три уровня, три разных компьютера</h2>
+      <p class="muted reveal">Лучшая сборка в обычный бюджет уровня. FPS примерные, для Counter-Strike 2 в 1080p.</p>
+      <div class="cards" id="level-cards"></div>
+    </section>
+
+    <section id="pick" class="section wrap">
+      <h2 class="reveal">Подбор</h2>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="upgrade">У меня есть ПК</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="build">Собрать с нуля</button>
+      </div>
+      <div class="pick">
+        <div class="card">
+          <form class="form" id="form-upgrade" data-panel="upgrade">
+            <label class="field"><span>Процессор</span><select id="u-cpu"></select></label>
+            <label class="field"><span>Видеокарта</span><select id="u-gpu"></select></label>
+            <div class="row2">
+              <label class="field"><span>Оперативная память</span><select id="u-ram"></select></label>
+              <label class="field"><span>Частота монитора</span><select id="u-hz"></select></label>
+            </div>
+            <label class="field"><span>Игра</span><select id="u-game"></select></label>
+            <div class="field">
+              <span>Кто ты</span>
+              <div class="seg" id="u-level"></div>
+            </div>
+            <label class="field" id="u-hours-field"><span>Сколько часов наиграл в этой игре</span><input id="u-hours" type="number" min="0" step="10" value="600"></label>
+            <label class="field"><span>Сколько готов потратить на апгрейд, ₽</span><input id="u-budget" type="number" min="0" step="1000" value="40000"></label>
+            <button class="btn btn-primary" type="submit">Подобрать апгрейд</button>
+          </form>
+          <form class="form" id="form-build" data-panel="build" hidden>
+            <div class="field">
+              <span>Кто ты</span>
+              <div class="seg" id="b-level"></div>
+            </div>
+            <label class="field"><span>Игра</span><select id="b-game"></select></label>
+            <label class="field"><span>Бюджет на всю сборку, ₽</span><input id="b-budget" type="number" min="0" step="5000" value="120000"></label>
+            <label class="check"><input id="b-monitor" type="checkbox" checked> Монитор тоже нужен</label>
+            <button class="btn btn-primary" type="submit">Собрать</button>
+          </form>
+        </div>
+        <div class="card result" id="result" aria-live="polite">
+          <div class="result-empty"><p>Заполни форму слева: здесь появится вердикт, список покупок и сравнение с профи.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="jury" class="section wrap">
+      <h2 class="reveal">Для жюри</h2>
+      <p class="muted reveal">Наведите камеру телефона на код: откроется анимация о том, чем отличаются компьютеры новичка и киберспортсмена.</p>
+      <div class="qr-box">
+        <div class="qr-tile" id="qr"></div>
+        <div class="qr-side">
+          <label class="field"><span>Адрес страницы с анимацией</span><input id="qr-url" type="url"></label>
+          <p class="warn" id="qr-warn" hidden></p>
+          <div><a class="btn" id="qr-open" href="show.html">Открыть анимацию здесь</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap" id="foot-note"></div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/lanes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
