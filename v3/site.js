@@ -120,12 +120,17 @@
       <p class="t-foot">FPS примерные, 1080p. Цены Regard на ${D.priceDate}.</p>`;
   }
 
-  // Свободные фото с Wikimedia Commons есть не у всех игроков.
+  // Свободных фото sh1ro, aspas и Derke на Wikimedia Commons нет: взяты фото организаторов с Liquipedia.
   const PHOTOS = {
-    zywoo: ['Esports Kingdom', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:IEM_Chicago_Final_Edits-9731_ZywOo_(48353577846)_(cropped).jpg'],
-    m0nesy: ['G2 Esports', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:M0nesy.png'],
-    niko: ['BLAST Premier', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:NiKo_2020_interview_crop.jpg'],
-    ropz: ['Karrigan', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Ropz_at_IEM_Sydney_2023_-_01_(cropped).jpg'],
+    donk: ['TS.BigFARGO', 'CC BY-SA 4.0, Wikimedia Commons', 'https://commons.wikimedia.org/wiki/File:Team_spirit_19.01.202531303_%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F_(further_cropped).jpg'],
+    zywoo: ['Esports Kingdom', 'CC BY 2.0, Wikimedia Commons', 'https://commons.wikimedia.org/wiki/File:IEM_Chicago_Final_Edits-9731_ZywOo_(48353577846)_(cropped).jpg'],
+    m0nesy: ['G2 Esports', 'CC BY 3.0, Wikimedia Commons', 'https://commons.wikimedia.org/wiki/File:M0nesy.png'],
+    niko: ['BLAST Premier', 'CC BY 3.0, Wikimedia Commons', 'https://commons.wikimedia.org/wiki/File:NiKo_2020_interview_crop.jpg'],
+    ropz: ['Karrigan', 'CC BY 3.0, Wikimedia Commons', 'https://commons.wikimedia.org/wiki/File:Ropz_at_IEM_Sydney_2023_-_01_(cropped).jpg'],
+    sh1ro: ['Adela Sznajder / ESL', 'с разрешения ESL, Liquipedia', 'https://liquipedia.net/commons/File:Sh1ro_at_IEM_Rio_2026.jpg'],
+    aspas: ['Riot Games', 'с разрешения Riot Games, Liquipedia', 'https://liquipedia.net/commons/File:MIBR_aspas_at_Valorant_Champions_-_Day_3.jpg'],
+    derke: ['Colin Young-Wolff / Riot Games', 'с разрешения Riot Games, Liquipedia', 'https://liquipedia.net/commons/File:VIT_Derke_at_Valorant_Champions_2026.jpg'],
+    tenz: ['Billgatenguyen', 'CC BY 4.0, Wikimedia Commons', 'https://commons.wikimedia.org/wiki/File:SEN_TENZ_2023.jpg'],
   };
   const ROWS = [['gpu', 'Видеокарта'], ['cpu', 'Процессор'], ['ram', 'Память'], ['monitor', 'Монитор'], ['board', 'Материнская плата'], ['psu', 'Блок питания']];
   const REST = ['ssd', 'case', 'cooler'];
@@ -184,7 +189,7 @@
   function renderCredits() {
     $('credits').innerHTML = Object.entries(PHOTOS)
       .map(([k, [author, lic, url]]) => `${esc(D.pros.find((p) => p.name.toLowerCase() === k).name)}: <a href="${url}" target="_blank" rel="noopener">${esc(author)}</a>, ${lic}`)
-      .join('; ') + '. Wikimedia Commons.';
+      .join('; ') + '.';
   }
 
   function render() {
